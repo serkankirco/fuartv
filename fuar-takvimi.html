@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fuar Takvimi 2025 - Fuar TV</title>
+  <meta name="description" content="2025 yılı Türkiye ve dünya fuar takvimi. Tüm sektörlerden fuar tarihleri, lokasyonlar, kayıt bilgileri."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="inner.css"/>
+  <link rel="stylesheet" href="takvim.css"/>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar"><div class="container">
+  <div class="top-bar-left">
+    <span class="date-time" id="datetime"></span>
+    <a href="#" class="top-link"><i class="fas fa-thermometer-half"></i> İstanbul 18°C</a>
+    <a href="#" class="top-link"><i class="fas fa-dollar-sign"></i> USD: 38.24</a>
+  </div>
+  <div class="top-bar-right">
+    <a href="#" class="top-link"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" class="top-link"><i class="fab fa-instagram"></i></a>
+    <a href="#" class="btn-small">Üye Girişi</a>
+    <a href="#" class="btn-small btn-secondary">Fuar Ekle</a>
+  </div>
+</div></div>
+
+<!-- HEADER -->
+<header class="header" id="mainHeader">
+  <div class="container">
+    <div class="header-inner">
+      <button class="burger-btn" id="burgerBtn"><span></span><span></span><span></span></button>
+      <div class="logo"><a href="index.html">
+        <div class="logo-text"><span class="logo-fuar">FUAR</span><span class="logo-tv">TV</span>
+          <div class="logo-signal"><span></span><span></span><span></span></div>
+        </div>
+        <div class="logo-tagline">Fuar Dünyasının Nabzını Tutuyoruz</div>
+      </a></div>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Ana Sayfa</a>
+        <a href="kategori.html" class="nav-item"><i class="fas fa-newspaper"></i> Haberler</a>
+        <a href="video.html" class="nav-item"><i class="fas fa-video"></i> Video</a>
+        <a href="video.html" class="nav-item"><i class="fas fa-microphone"></i> Röportajlar</a>
+        <a href="fuar-takvimi.html" class="nav-item active"><i class="fas fa-calendar-alt"></i> Fuar Takvimi</a>
+        <a href="firmalar.html" class="nav-item"><i class="fas fa-building"></i> Firmalar</a>
+        <a href="kategori.html" class="nav-item"><i class="fas fa-globe"></i> Dünyadan</a>
+      </nav>
+      <button class="search-toggle" id="searchToggle"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" placeholder="Fuar ara..." id="searchInput"/>
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+      <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-header"><span>Menü</span><button id="mobileClose"><i class="fas fa-times"></i></button></div>
+  <nav class="mobile-nav">
+    <a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a>
+    <a href="kategori.html"><i class="fas fa-newspaper"></i> Haberler</a>
+    <a href="video.html"><i class="fas fa-video"></i> Video</a>
+    <a href="fuar-takvimi.html"><i class="fas fa-calendar-alt"></i> Fuar Takvimi</a>
+    <a href="firmalar.html"><i class="fas fa-building"></i> Firmalar</a>
+  </nav>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- HERO -->
+<div class="tk-hero">
+  <div class="tk-hero-bg"></div>
+  <div class="container">
+    <div class="tk-hero-inner">
+      <div class="tk-hero-text">
+        <div class="tk-hero-badge"><i class="fas fa-calendar-check"></i> 2025 TAKVİMİ</div>
+        <h1>Fuar Takvimi <span>2025</span></h1>
+        <p>Türkiye ve dünyadan tüm fuar ve etkinlik tarihleri, tek platformda.</p>
+        <div class="tk-hero-stats">
+          <div class="ths"><span class="ths-n" data-target="248">0</span><span class="ths-l">Yıllık Fuar</span></div>
+          <div class="ths"><span class="ths-n" data-target="89">0</span><span class="ths-l">Ülke</span></div>
+          <div class="ths"><span class="ths-n" data-target="4200000">0</span><span class="ths-l">Ziyaretçi</span></div>
+        </div>
+      </div>
+      <div class="tk-search-box">
+        <h3><i class="fas fa-search"></i> Fuar Ara</h3>
+        <input type="text" id="fuarSearchInput" placeholder="Fuar adı, şehir veya sektör..." onkeyup="filterFuarlar()"/>
+        <div class="tk-filters">
+          <select id="monthFilter" onchange="filterFuarlar()">
+            <option value="all">📅 Tüm Aylar</option>
+            <option value="3">Mart 2025</option>
+            <option value="4">Nisan 2025</option>
+            <option value="5">Mayıs 2025</option>
+            <option value="6">Haziran 2025</option>
+            <option value="9">Eylül 2025</option>
+            <option value="10">Ekim 2025</option>
+            <option value="11">Kasım 2025</option>
+          </select>
+          <select id="sectorFilter" onchange="filterFuarlar()">
+            <option value="all">🏷️ Tüm Sektörler</option>
+            <option value="sanayi">Sanayi</option>
+            <option value="teknoloji">Teknoloji</option>
+            <option value="tarim">Tarım & Gıda</option>
+            <option value="insaat">İnşaat</option>
+            <option value="mucevher">Mücevher</option>
+            <option value="saglik">Sağlık</option>
+            <option value="otomotiv">Otomotiv</option>
+            <option value="tekstil">Tekstil & Moda</option>
+          </select>
+          <select id="locationFilter" onchange="filterFuarlar()">
+            <option value="all">📍 Tüm Lokasyonlar</option>
+            <option value="istanbul">İstanbul</option>
+            <option value="ankara">Ankara</option>
+            <option value="izmir">İzmir</option>
+            <option value="konya">Konya</option>
+            <option value="dunya">Uluslararası</option>
+          </select>
+          <button class="tk-filter-btn" onclick="applyFilters()"><i class="fas fa-filter"></i> Filtrele</button>
+          <button class="tk-reset-btn" onclick="resetFilters()"><i class="fas fa-times"></i> Sıfırla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW TOGGLE -->
+<div class="tk-view-bar">
+  <div class="container">
+    <div class="tk-view-inner">
+      <div class="tk-view-tabs">
+        <button class="tvt active" id="btnList" onclick="setTkView('list')"><i class="fas fa-list"></i> Liste</button>
+        <button class="tvt" id="btnGrid" onclick="setTkView('grid')"><i class="fas fa-th"></i> Izgara</button>
+        <button class="tvt" id="btnCal" onclick="setTkView('cal')"><i class="fas fa-calendar"></i> Takvim</button>
+      </div>
+      <div class="tk-result-count">
+        <span id="resultCount">20</span> fuar listeleniyor
+      </div>
+      <div class="tk-sort">
+        <select onchange="sortFuarlar(this.value)">
+          <option value="date">Tarihe Göre</option>
+          <option value="name">İsme Göre</option>
+          <option value="pop">Popülerliğe Göre</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main-content">
+  <div class="container">
+    <div class="tk-layout">
+
+      <!-- LEFT: FUAR LIST -->
+      <div class="tk-main" id="tkMain">
+
+        <!-- MART -->
+        <div class="tk-month-section" data-month-id="3">
+          <div class="tk-month-label">
+            <span class="tml-dot"></span>
+            <h2>Mart 2025</h2>
+            <span class="tml-count">3 Fuar</span>
+          </div>
+
+          <div class="tk-card" data-month="3" data-sector="tekstil" data-loc="istanbul" data-name="istanbul moda tekstil">
+            <div class="tkc-date-strip tkc-strip-red">
+              <span class="tkc-day">14</span>
+              <span class="tkc-sep">–</span>
+              <span class="tkc-day">17</span>
+              <span class="tkc-mon">MART</span>
+              <span class="tkc-dur">4 Gün</span>
+            </div>
+            <div class="tkc-body">
+              <div class="tkc-top">
+                <div class="tkc-icon pi-purple"><i class="fas fa-tshirt"></i></div>
+                <div class="tkc-head">
+                  <div class="tkc-badges">
+                    <span class="tkc-badge badge-upcoming">YAKLAŞIYOR</span>
+                    <span class="tkc-badge badge-sector">Tekstil & Moda</span>
+                  </div>
+                  <h3>İstanbul Moda Haftası & Tekstil Fuarı 2025</h3>
+                </div>
+              </div>
+              <div class="tkc-details">
+                <span><i class="fas fa-map-marker-alt"></i> CNR Expo, İstanbul</span>
+                <span><i class="fas fa-users"></i> 25.000 Beklenen Ziyaretçi</span>
+                <span><i class="fas fa-globe"></i> 45 Ülke</span>
+                <span><i class="fas fa-ticket-alt"></i> Ücretsiz Giriş</span>
+              </div>
+              <p class="tkc-desc">Türkiye'nin en büyük moda ve tekstil fuarında Avrupa'dan 500+alıcı bu yıl İstanbul'da buluşuyor. Yeni sezon koleksiyonları ve kumaş yenilikleri sergilenecek.</p>
+              <div class="tkc-footer">
+                <div class="tkc-org"><i class="fas fa-building"></i> Organize: CNR Fuarcılık</div>
+                <div class="tkc-actions">
+                  <a href="haber-detay.html" class="tka-btn tka-detail">Detaylar <i class="fas fa-arrow-right"></i></a>
+                  <button class="tka-btn tka-remind" onclick="setReminder(this,'İstanbul Moda Haftası')"><i class="fas fa-bell"></i> Hatırlat</button>
+                  <button class="tka-btn tka-save" onclick="saveFuar(this)"><i class="fas fa-bookmark"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tk-card" data-month="3" data-sector="insaat" data-loc="istanbul" data-name="turkeybuild insaat">
+            <div class="tkc-date-strip tkc-strip-blue">
+              <span class="tkc-day">22</span>
+              <span class="tkc-sep">–</span>
+              <span class="tkc-day">25</span>
+              <span class="tkc-mon">MART</span>
+              <span class="tkc-dur">4 Gün</span>
+            </div>
+            <div class="tkc-body">
+              <div class="tkc-top">
+                <div class="tkc-icon pi-red"><i class="fas fa-hard-hat"></i></div>
+                <div class="tkc-head">
+                  <div class="tkc-badges">
+                    <span class="tkc-badge badge-upcoming">YAKLAŞIYOR</span>
+                    <span class="tkc-badge badge-sector">İnşaat & Yapı</span>
+                    <span class="tkc-badge badge-intl"><i class="fas fa-globe"></i> ULUSLARARASI</span>
+                  </div>
+                  <h3>Turkeybuild 2025 — Uluslararası İnşaat ve Yapı Malzemeleri Fuarı</h3>
+                </div>
+              </div>
+              <div class="tkc-details">
+                <span><i class="fas fa-map-marker-alt"></i> TÜYAP, İstanbul</span>
+                <span><i class="fas fa-users"></i> 40.000 Beklenen Ziyaretçi</span>
+                <span><i class="fas fa-globe"></i> 60 Ülke</span>
+                <span><i class="fas fa-store"></i> 800+ Katılımcı Firma</span>
+              </div>
+              <p class="tkc-desc">Akıllı bina sistemleri, enerji verimliliği çözümleri ve yeni nesil yapı malzemeleri bu yıl Turkeybuild sahnesinde. İnşaat sektörünün lider fuarı.</p>
+              <div class="tkc-footer">
+                <div class="tkc-org"><i class="fas fa-building"></i> Organize: TÜYAP Fuarcılık</div>
+                <div class="tkc-actions">
+                  <a href="haber-detay.html" class="tka-btn tka-detail">Detaylar <i class="fas fa-arrow-right"></i></a>
+                  <button class="tka-btn tka-remind" onclick="setReminder(this,'Turkeybuild 2025')"><i class="fas fa-bell"></i> Hatırlat</button>
+                  <button class="tka-btn tka-save" onclick="saveFuar(this)"><i class="fas fa-bookmark"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tk-card" data-month="3" data-sector="saglik" data-loc="istanbul" data-name="medtech istanbul saglik">
+            <div class="tkc-date-strip tkc-strip-teal">
+              <span class="tkc-day">28</span>
+              <span class="tkc-sep">–</span>
+              <span class="tkc-day">31</span>
+              <span class="tkc-mon">MART</span>
+              <span class="tkc-dur">4 Gün</span>
+            </div>
+            <div class="tkc-body">
+              <div class="tkc-top">
+                <div class="tkc-icon pi-teal"><i class="fas fa-heartbeat"></i></div>
+                <div class="tkc-head">
+                  <div class="tkc-badges">
+                    <span class="tkc-badge badge-new">YENİ</span>
+                    <span class="tkc-badge badge-sector">Sağlık & Medikal</span>
+                  </div>
+                  <h3>MedTech İstanbul 2025 — Medikal Teknolojiler Fuarı</h3>
+                </div>
+              </div>
+              <div class="tkc-details">
+                <span><i class="fas fa-map-marker-alt"></i> Haliç Kongre Merkezi</span>
+                <span><i class="fas fa-users"></i> 15.000 Beklenen Ziyaretçi</span>
+                <span><i class="fas fa-globe"></i> 30 Ülke</span>
+              </div>
+              <p class="tkc-desc">Yapay zeka destekli teşhis sistemleri, robotik cerrahi ve dijital sağlık çözümlerinin öne çıkacağı Türkiye'nin en büyük medikal fuarı.</p>
+              <div class="tkc-footer">
+                <div class="tkc-org"><i class="fas fa-building"></i> Organize: HealthExpo Turkey</div>
+                <div class="tkc-actions">
+                  <a href="haber-detay.html" class="tka-btn tka-detail">Detaylar <i class="fas fa-arrow-right"></i></a>
+                  <button class="tka-btn tka-remind" onclick="setReminder(this,'MedTech İstanbul')"><i class="fas fa-bell"></i> Hatırlat</button>
+                  <button class="tka-btn tka-save" onclick="saveFuar(this)"><i class="fas fa-bookmark"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NİSAN -->
+        <div class="tk-month-section" data-month-id="4">
+          <div class="tk-month-label">
+            <span class="tml-dot" style="background:var(--accent);"></span>
+            <h2>Nisan 2025</h2>
+            <span class="tml-count">4 Fuar</span>
+          </div>
+
+          <div class="tk-card" data-month="4" data-sector="tarim" data-loc="konya" data-name="agrifood tarim gida konya">
+            <div class="tkc-date-strip tkc-strip-green">
+              <span class="tkc-day">5</span>
+              <span class="tkc-sep">–</span>
+              <span class="tkc-day">8</span>
+              <span class="tkc-mon">NİSAN</span>
+              <span class="tkc-dur">4 Gün</span>
+            </div>
+            <div class="tkc-body">
+              <div class="tkc-top">
+                <div class="tkc-icon pi-green"><i class="fas fa-seedling"></i></div>
+                <div class="tkc-head">
+                  <div class="tkc-badges">
+                    <span class="tkc-badge badge-new">YENİ</span>
+                    <span class="tkc-badge badge-sector">Tarım & Gıda</span>
+                  </div>
+                  <h3>AgrıFood 2025 — Tarım ve Gıda Sektörü Fuarı</h3>
+                </div>
+              </div>
+              <div class="tkc-details">
+                <span><i class="fas fa-map-marker-alt"></i> Konya Fuar Merkezi</span>
+                <span><i class="fas fa-users"></i> 20.000 Beklenen</span>
+                <span><i class="fas fa-store"></i> 400 Katılımcı</span>
+              </div>
+              <p class="tkc-desc">Sürdürülebilir tarım, akıllı sulama, drone tarım ve organik ürün teknolojilerinin İç Anadolu'nun en büyük buluşma noktası.</p>
+              <div class="tkc-footer">
+                <div class="tkc-org"><i class="fas fa-building"></i> Organize: Konya Fuar A.Ş.</div>
+                <div class="tkc-actions">
+                  <a href="haber-detay.html" class="tka-btn tka-detail">Detaylar <i class="fas fa-arrow-right"></i></a>
+                  <button class="tka-btn tka-remind" onclick="setReminder(this,'AgrıFood 2025')"><i class="fas fa-bell"></i> Hatırlat</button>
+                  <button class="tka-btn tka-save" onclick="saveFuar(this)"><i class="fas fa-bookmark"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tk-card tk-card-featured" data-month="4" data-sector="sanayi" data-loc="dunya" data-name="hannover messe sanayi almanya">
+            <div class="tkc-featured-badge"><i class="fas fa-star"></i> ÖZEL KATILIM</div>
+            <div class="tkc-date-strip tkc-strip-orange">
+              <span class="tkc-day">18</span>
+              <span class="tkc-sep">–</span>
+              <span class="tkc-day">22</span>
+              <span class="tkc-mon">NİSAN</span>
+              <span class="tkc-dur">5 Gün</span>
+            </div>
+            <div class="tkc-body">
+              <div class="tkc-top">
+                <div class="tkc-icon pi-blue"><i class="fas fa-industry"></i></div>
+                <div class="tkc-head">
+                  <div class="tkc-badges">
+                    <span class="tkc-badge badge-intl"><i class="fas fa-globe"></i> ULUSLARARASI</span>
+                    <span class="tkc-badge badge-sector">Sanayi & Otomasyon</span>
+                    <span class="tkc-badge badge-popular">⭐ POPÜLER</span>
+                  </div>
+                  <h3>Hannover Messe 2025 — Dünyanın En Büyük Sanayi Fuarı</h3>
+                </div>
+              </div>
+              <div class="tkc-details">
+                <span><i class="fas fa-map-marker-alt"></i> Hannover, Almanya</span>
+                <span><i class="fas fa-users"></i> 260.000 Beklenen</span>
+                <span><i class="fas fa-globe"></i> 150 Ülke</span>
+                <span><i class="fas fa-store"></i> 4.000+ Firma</span>
+              </div>
+              <div class="tkc-turkey-box">
+                <i class="fas fa-flag"></i>
+                <div>
+                  <strong>Türk Katılımı:</strong> 320 Türk firması bu yıl milli pavyon ile yer alıyor.
+                  <a href="haber-detay.html">Haberi oku →</a>
+                </div>
+              </div>
+              <p class="tkc-desc">Endüstri 4.0, yapay zeka, yeşil enerji ve akıllı üretim çözümlerini kapsayan dünyanın en büyük sanayi fuarı. Türkiye bu yıl 320 firma ile tarihinin en yoğun katılımını gerçekleştiriyor.</p>
+              <div class="tkc-footer">
+                <div class="tkc-org"><i class="fas fa-building"></i> Organize: Deutsche Messe AG</div>
+                <div class="tkc-actions">
+                  <a href="haber-detay.html" class="tka-btn tka-detail">Detaylar <i class="fas fa-arrow-right"></i></a>
+                  <a href="#" class="tka-btn tka-ticket"><i class="fas fa-plane"></i> Türk Pavyonu</a>
+                  <button class="tka-btn tka-remind" onclick="setReminder(this,'Hannover Messe 2025')"><i class="fas fa-bell"></i> Hatırlat</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tk-card" data-month="4" data-sector="mucevher" data-loc="istanbul" data-name="istanbul jewelry show mucevher">
+            <div class="tkc-date-strip tkc-strip-gold">
+              <span class="tkc-day">24</span>
+              <span class="tkc-sep">–</span>
+              <span class="tkc-day">27</span>
+              <span class="tkc-mon">NİSAN</span>
+              <span class="tkc-dur">4 Gün</span>
+            </div>
+            <div class="tkc-body">
+              <div class="tkc-top">
+                <div class="tkc-icon pi-gold"><i class="fas fa-gem"></i></div>
+                <div class="tkc-head">
+                  <div class="tkc-badges">
+                    <span class="tkc-badge badge-popular">⭐ POPÜLER</span>
+                    <span class="tkc-badge badge-sector">Mücevher & Aksesuar</span>
+                    <span class="tkc-badge badge-intl"><i class="fas fa-globe"></i> ULUSLARARASI</span>
+                  </div>
+                  <h3>İstanbul Jewelry Show 2025 — Uluslararası Mücevher Fuarı</h3>
+                </div>
+              </div>
+              <div class="tkc-details">
+                <span><i class="fas fa-map-marker-alt"></i> CNR Expo, İstanbul</span>
+                <span><i class="fas fa-users"></i> 30.000 Beklenen</span>
+                <span><i class="fas fa-globe"></i> 80 Ülke</span>
+              </div>
+              <p class="tkc-desc">Türkiye'nin en prestijli mücevher fuarına dünyanın her köşesinden alıcı akını bekleniyor. Altın, pırlanta ve gümüş tasarım trendleri bu fuarda belirleniyor.</p>
+              <div class="tkc-footer">
+                <div class="tkc-org"><i class="fas fa-building"></i> Organize: İstanbul Jewellery Exporters</div>
+                <div class="tkc-actions">
+                  <a href="haber-detay.html" class="tka-btn tka-detail">Detaylar <i class="fas fa-arrow-right"></i></a>
+                  <button class="tka-btn tka-remind" onclick="setReminder(this,'İstanbul Jewelry Show')"><i class="fas fa-bell"></i> Hatırlat</button>
+                  <button class="tka-btn tka-save" onclick="saveFuar(this)"><i class="fas fa-bookmark"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAYIS -->
+        <div class="tk-month-section" data-month-id="5">
+          <div class="tk-month-label">
+            <span class="tml-dot" style="background:#27ae60;"></span>
+            <h2>Mayıs 2025</h2>
+            <span class="tml-count">2 Fuar</span>
+          </div>
+
+          <div class="tk-card" data-month="5" data-sector="teknoloji" data-loc="istanbul" data-name="teknoloji fuari istanbul ai">
+            <div class="tkc-date-strip tkc-strip-blue">
+              <span class="tkc-day">8</span>
+              <span class="tkc-sep">–</span>
+              <span class="tkc-day">11</span>
+              <span class="tkc-mon">MAYIS</span>
+              <span class="tkc-dur">4 Gün</span>
+            </div>
+            <div class="tkc-body">
+              <div class="tkc-top">
+                <div class="tkc-icon pi-blue"><i class="fas fa-laptop-code"></i></div>
+                <div class="tkc-head">
+                  <div class="tkc-badges">
+                    <span class="tkc-badge badge-new">YENİ</span>
+                    <span class="tkc-badge badge-sector">Teknoloji & Yazılım</span>
+                  </div>
+                  <h3>Teknoloji Fuarı İstanbul 2025 — AI & Dijital Çözümler</h3>
+                </div>
+              </div>
+              <div class="tkc-details">
+                <span><i class="fas fa-map-marker-alt"></i> İstanbul Kongre Merkezi</span>
+                <span><i class="fas fa-users"></i> 18.000 Beklenen</span>
+              </div>
+              <p class="tkc-desc">Yapay zeka, bulut bilişim, siber güvenlik ve endüstriyel IoT çözümlerinin Türkiye'nin en büyük teknoloji buluşmasında buluşuyor.</p>
+              <div class="tkc-footer">
+                <div class="tkc-org"><i class="fas fa-building"></i> Organize: TechExpo Turkey</div>
+                <div class="tkc-actions">
+                  <a href="haber-detay.html" class="tka-btn tka-detail">Detaylar <i class="fas fa-arrow-right"></i></a>
+                  <button class="tka-btn tka-remind" onclick="setReminder(this,'Teknoloji Fuarı İstanbul')"><i class="fas fa-bell"></i> Hatırlat</button>
+                  <button class="tka-btn tka-save" onclick="saveFuar(this)"><i class="fas fa-bookmark"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tk-card" data-month="5" data-sector="otomotiv" data-loc="istanbul" data-name="autoshow istanbul otomotiv">
+            <div class="tkc-date-strip tkc-strip-dark">
+              <span class="tkc-day">20</span>
+              <span class="tkc-sep">–</span>
+              <span class="tkc-day">25</span>
+              <span class="tkc-mon">MAYIS</span>
+              <span class="tkc-dur">6 Gün</span>
+            </div>
+            <div class="tkc-body">
+              <div class="tkc-top">
+                <div class="tkc-icon pi-dark"><i class="fas fa-car"></i></div>
+                <div class="tkc-head">
+                  <div class="tkc-badges">
+                    <span class="tkc-badge badge-popular">⭐ POPÜLER</span>
+                    <span class="tkc-badge badge-sector">Otomotiv</span>
+                  </div>
+                  <h3>Automechanika İstanbul 2025 — Otomotiv Parçaları & Aksesuarlar</h3>
+                </div>
+              </div>
+              <div class="tkc-details">
+                <span><i class="fas fa-map-marker-alt"></i> TÜYAP, İstanbul</span>
+                <span><i class="fas fa-users"></i> 55.000 Beklenen</span>
+                <span><i class="fas fa-globe"></i> 55 Ülke</span>
+              </div>
+              <p class="tkc-desc">Otomotiv yan sanayi, servis ekipmanları ve elektrikli araç teknolojileri. Türkiye'nin en büyük otomotiv fuarı kapılarını açıyor.</p>
+              <div class="tkc-footer">
+                <div class="tkc-org"><i class="fas fa-building"></i> Organize: Messe Frankfurt</div>
+                <div class="tkc-actions">
+                  <a href="haber-detay.html" class="tka-btn tka-detail">Detaylar <i class="fas fa-arrow-right"></i></a>
+                  <button class="tka-btn tka-remind" onclick="setReminder(this,'Automechanika İstanbul')"><i class="fas fa-bell"></i> Hatırlat</button>
+                  <button class="tka-btn tka-save" onclick="saveFuar(this)"><i class="fas fa-bookmark"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SONBAHAR -->
+        <div class="tk-month-section" data-month-id="9">
+          <div class="tk-month-label">
+            <span class="tml-dot" style="background:#e63946;"></span>
+            <h2>Eylül – Kasım 2025</h2>
+            <span class="tml-count">3 Fuar</span>
+          </div>
+
+          <div class="tk-card" data-month="9" data-sector="sanayi" data-loc="dunya" data-name="win eurasia sanayi otomasyon">
+            <div class="tkc-date-strip tkc-strip-orange">
+              <span class="tkc-day">11</span>
+              <span class="tkc-sep">–</span>
+              <span class="tkc-day">14</span>
+              <span class="tkc-mon">EYLÜL</span>
+              <span class="tkc-dur">4 Gün</span>
+            </div>
+            <div class="tkc-body">
+              <div class="tkc-top">
+                <div class="tkc-icon pi-orange"><i class="fas fa-cogs"></i></div>
+                <div class="tkc-head">
+                  <div class="tkc-badges">
+                    <span class="tkc-badge badge-popular">⭐ EN ÇOK BEKLENEN</span>
+                    <span class="tkc-badge badge-sector">Sanayi & Otomasyon</span>
+                  </div>
+                  <h3>WIN Eurasia 2025 — Uluslararası Makine Teknolojileri Fuarı</h3>
+                </div>
+              </div>
+              <div class="tkc-details">
+                <span><i class="fas fa-map-marker-alt"></i> TÜYAP, İstanbul</span>
+                <span><i class="fas fa-users"></i> 70.000 Beklenen</span>
+                <span><i class="fas fa-globe"></i> 65 Ülke</span>
+                <span><i class="fas fa-store"></i> 1.500 Firma</span>
+              </div>
+              <p class="tkc-desc">Türkiye'nin en büyük makine ve teknoloji fuarı WIN Eurasia, endüstriyel otomasyon, robot teknolojileri ve akıllı üretim sistemleriyle geri dönüyor.</p>
+              <div class="tkc-footer">
+                <div class="tkc-org"><i class="fas fa-building"></i> Organize: TÜYAP Fuarcılık</div>
+                <div class="tkc-actions">
+                  <a href="haber-detay.html" class="tka-btn tka-detail">Detaylar <i class="fas fa-arrow-right"></i></a>
+                  <button class="tka-btn tka-remind" onclick="setReminder(this,'WIN Eurasia 2025')"><i class="fas fa-bell"></i> Hatırlat</button>
+                  <button class="tka-btn tka-save" onclick="saveFuar(this)"><i class="fas fa-bookmark"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- NO RESULTS -->
+        <div class="tk-no-results" id="tkNoResults" style="display:none;">
+          <i class="fas fa-search"></i>
+          <h3>Sonuç Bulunamadı</h3>
+          <p>Arama kriterlerinize uygun fuar bulunamadı.</p>
+          <button onclick="resetFilters()">Filtreleri Temizle</button>
+        </div>
+
+        <div class="load-more-wrap">
+          <button class="btn-load-more" id="loadMoreBtn" onclick="loadMoreFuarlar()">
+            <i class="fas fa-plus-circle"></i> Daha Fazla Fuar Yükle
+          </button>
+        </div>
+
+      </div><!-- /tk-main -->
+
+      <!-- SIDEBAR -->
+      <aside class="tk-sidebar">
+
+        <!-- MİNİ TAKVİM -->
+        <div class="widget tk-mini-cal">
+          <div class="widget-header"><h3><i class="fas fa-calendar"></i> Mart 2025</h3></div>
+          <div class="mini-cal-grid">
+            <div class="mcg-head">Pt</div><div class="mcg-head">Sa</div><div class="mcg-head">Ça</div>
+            <div class="mcg-head">Pe</div><div class="mcg-head">Cu</div><div class="mcg-head">Ct</div><div class="mcg-head">Pz</div>
+            <div class="mcg-empty"></div><div class="mcg-empty"></div><div class="mcg-empty"></div><div class="mcg-empty"></div><div class="mcg-empty"></div>
+            <div class="mcg-d">1</div><div class="mcg-d">2</div>
+            <div class="mcg-d">3</div><div class="mcg-d">4</div><div class="mcg-d">5</div><div class="mcg-d">6</div><div class="mcg-d">7</div><div class="mcg-d">8</div><div class="mcg-d">9</div>
+            <div class="mcg-d">10</div><div class="mcg-d">11</div><div class="mcg-d">12</div><div class="mcg-d">13</div>
+            <div class="mcg-d mcg-today">14</div><div class="mcg-d mcg-event" title="İstanbul Moda Fuarı">15</div>
+            <div class="mcg-d mcg-event">16</div><div class="mcg-d mcg-event">17</div><div class="mcg-d">18</div><div class="mcg-d">19</div><div class="mcg-d">20</div><div class="mcg-d">21</div>
+            <div class="mcg-d mcg-event" title="Turkeybuild">22</div><div class="mcg-d mcg-event">23</div><div class="mcg-d mcg-event">24</div><div class="mcg-d mcg-event">25</div>
+            <div class="mcg-d">26</div><div class="mcg-d">27</div>
+            <div class="mcg-d mcg-event" title="MedTech">28</div><div class="mcg-d mcg-event">29</div><div class="mcg-d mcg-event">30</div><div class="mcg-d mcg-event">31</div>
+          </div>
+          <div class="mini-cal-legend">
+            <span class="mcl-dot mcl-today"></span> Bugün
+            <span class="mcl-dot mcl-event"></span> Fuar Günü
+          </div>
+        </div>
+
+        <!-- KATEGORİLER -->
+        <div class="widget">
+          <div class="widget-header"><h3><i class="fas fa-tags"></i> Sektöre Göre</h3></div>
+          <div class="tk-cat-list">
+            <button class="tkcl-item" onclick="filterBySector('sanayi')">
+              <span class="tkcl-icon pi-blue"><i class="fas fa-industry"></i></span>
+              <span class="tkcl-name">Sanayi & Otomasyon</span>
+              <span class="tkcl-count">8</span>
+            </button>
+            <button class="tkcl-item" onclick="filterBySector('teknoloji')">
+              <span class="tkcl-icon pi-orange"><i class="fas fa-laptop"></i></span>
+              <span class="tkcl-name">Teknoloji & Dijital</span>
+              <span class="tkcl-count">5</span>
+            </button>
+            <button class="tkcl-item" onclick="filterBySector('insaat')">
+              <span class="tkcl-icon pi-red"><i class="fas fa-hard-hat"></i></span>
+              <span class="tkcl-name">İnşaat & Yapı</span>
+              <span class="tkcl-count">4</span>
+            </button>
+            <button class="tkcl-item" onclick="filterBySector('tarim')">
+              <span class="tkcl-icon pi-green"><i class="fas fa-seedling"></i></span>
+              <span class="tkcl-name">Tarım & Gıda</span>
+              <span class="tkcl-count">6</span>
+            </button>
+            <button class="tkcl-item" onclick="filterBySector('mucevher')">
+              <span class="tkcl-icon pi-gold"><i class="fas fa-gem"></i></span>
+              <span class="tkcl-name">Mücevher & Moda</span>
+              <span class="tkcl-count">3</span>
+            </button>
+            <button class="tkcl-item" onclick="filterBySector('saglik')">
+              <span class="tkcl-icon pi-teal"><i class="fas fa-heartbeat"></i></span>
+              <span class="tkcl-name">Sağlık & Medikal</span>
+              <span class="tkcl-count">4</span>
+            </button>
+            <button class="tkcl-item" onclick="filterBySector('otomotiv')">
+              <span class="tkcl-icon pi-dark"><i class="fas fa-car"></i></span>
+              <span class="tkcl-name">Otomotiv</span>
+              <span class="tkcl-count">3</span>
+            </button>
+            <button class="tkcl-item" onclick="filterBySector('tekstil')">
+              <span class="tkcl-icon pi-purple"><i class="fas fa-tshirt"></i></span>
+              <span class="tkcl-name">Tekstil & Moda</span>
+              <span class="tkcl-count">5</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- HATIRLATMA -->
+        <div class="widget">
+          <div class="widget-header"><h3><i class="fas fa-bell"></i> Hatırlatma Kur</h3></div>
+          <div class="tk-remind-box">
+            <p>Fuar başlamadan e-posta ile bildirim alın.</p>
+            <input type="email" placeholder="E-posta adresiniz" id="remindEmail"/>
+            <button onclick="subscribeReminder()"><i class="fas fa-bell"></i> Bildirim Kur</button>
+          </div>
+        </div>
+
+        <!-- KAYDETME LİSTESİ -->
+        <div class="widget">
+          <div class="widget-header"><h3><i class="fas fa-bookmark"></i> Kaydettiklerim</h3></div>
+          <div id="savedList" style="padding:14px;">
+            <p style="font-size:13px;color:var(--text-light);text-align:center;padding:12px 0;">
+              <i class="fas fa-bookmark" style="font-size:24px;color:var(--border);display:block;margin-bottom:8px;"></i>
+              Henüz fuar kaydetmediniz.
+            </p>
+          </div>
+        </div>
+
+        <!-- İSTATİSTİK -->
+        <div class="widget tk-stat-widget">
+          <div class="widget-header"><h3><i class="fas fa-chart-bar"></i> 2025 İstatistikleri</h3></div>
+          <div class="tk-stat-list">
+            <div class="tksl-item"><div class="tksl-bar" style="--pct:100%"><span>Sanayi</span><em>8</em></div></div>
+            <div class="tksl-item"><div class="tksl-bar" data-pct="62%"><span>Tarım</span><em>6</em></div></div>
+            <div class="tksl-item"><div class="tksl-bar" data-pct="50%"><span>Teknoloji</span><em>5</em></div></div>
+            <div class="tksl-item"><div class="tksl-bar" data-pct="50%"><span>Tekstil</span><em>5</em></div></div>
+            <div class="tksl-item"><div class="tksl-bar" data-pct="40%"><span>İnşaat</span><em>4</em></div></div>
+            <div class="tksl-item"><div class="tksl-bar" data-pct="40%"><span>Sağlık</span><em>4</em></div></div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top"><div class="container"><div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo"><span class="logo-fuar">FUAR</span><span class="logo-tv">TV</span></div>
+      <p>Türkiye ve dünya fuarcılık sektörünün en güvenilir haber kaynağı.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Kategoriler</h4><ul>
+      <li><a href="kategori.html">Sanayi</a></li><li><a href="kategori.html">Teknoloji</a></li>
+      <li><a href="kategori.html">Tarım</a></li><li><a href="kategori.html">İnşaat</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Hızlı Linkler</h4><ul>
+      <li><a href="index.html">Ana Sayfa</a></li><li><a href="fuar-takvimi.html">Fuar Takvimi</a></li>
+      <li><a href="firmalar.html">Firmalar</a></li><li><a href="video.html">Videolar</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>İletişim</h4><ul class="contact-list">
+      <li><i class="fas fa-map-marker-alt"></i> Büyükdere Cad. No:123, İstanbul</li>
+      <li><i class="fas fa-phone"></i> +90 212 555 0000</li>
+      <li><i class="fas fa-envelope"></i> info@fuartv.com.tr</li>
+    </ul></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container">
+    <p>© 2025 Fuar TV — Tüm hakları saklıdır.</p>
+    <div class="footer-links"><a href="#">Gizlilik</a><a href="#">Kullanım Koşulları</a><a href="#">KVKK</a></div>
+  </div></div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+<script src="script.js"></script>
+<script src="inner.js"></script>
+<script src="takvim.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Girişi — Fuar TV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:#0a0e1a;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+    .bg{position:fixed;inset:0;z-index:0;}
+    .bg-grad{position:absolute;inset:0;background:linear-gradient(135deg,#06163a 0%,#0a2463 50%,#1a0a3a 100%);}
+    .bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.3;animation:orbFloat 8s ease-in-out infinite;}
+    .orb1{width:400px;height:400px;background:#f36c21;top:-100px;right:-100px;animation-delay:0s;}
+    .orb2{width:300px;height:300px;background:#0a2463;bottom:-50px;left:-50px;animation-delay:3s;}
+    .orb3{width:200px;height:200px;background:#e63946;top:50%;left:30%;animation-delay:5s;}
+    @keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.05);}}
+    .grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:50px 50px;}
+    .login-wrap{position:relative;z-index:1;width:100%;max-width:440px;padding:20px;}
+    .login-logo{text-align:center;margin-bottom:32px;}
+    .ll-icon{width:64px;height:64px;background:linear-gradient(135deg,#f36c21,#d45a10);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;color:#fff;margin-bottom:12px;box-shadow:0 8px 24px rgba(243,108,33,0.4);}
+    .ll-title{font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px;}
+    .ll-title span{color:#f36c21;}
+    .ll-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;}
+    .login-card{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+    .login-card h2{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px;}
+    .login-card p{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:28px;}
+    .form-group{margin-bottom:18px;}
+    .form-group label{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,0.7);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;}
+    .input-wrap{position:relative;}
+    .input-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.4);font-size:15px;}
+    .input-wrap input{width:100%;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.12);border-radius:10px;padding:12px 14px 12px 42px;color:#fff;font-size:14px;font-family:inherit;outline:none;transition:all 0.3s;}
+    .input-wrap input:focus{border-color:#f36c21;background:rgba(255,255,255,0.12);}
+    .input-wrap input::placeholder{color:rgba(255,255,255,0.3);}
+    .pw-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.4);cursor:pointer;font-size:14px;}
+    .pw-toggle:hover{color:rgba(255,255,255,0.7);}
+    .form-opts{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:13px;}
+    .remember{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.6);cursor:pointer;}
+    .remember input{accent-color:#f36c21;cursor:pointer;}
+    .forgot{color:#f36c21;font-weight:600;}
+    .btn-login{width:100%;background:linear-gradient(135deg,#f36c21,#d45a10);color:#fff;padding:14px;border-radius:10px;font-size:15px;font-weight:800;border:none;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:0.3px;}
+    .btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(243,108,33,0.5);}
+    .btn-login:active{transform:translateY(0);}
+    .btn-login.loading{opacity:0.7;pointer-events:none;}
+    .divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:rgba(255,255,255,0.3);font-size:12px;}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.1);}
+    .demo-hint{background:rgba(243,108,33,0.1);border:1px solid rgba(243,108,33,0.2);border-radius:10px;padding:12px 14px;font-size:12px;color:rgba(255,255,255,0.7);}
+    .demo-hint strong{color:#f36c21;}
+    .demo-hint i{margin-right:5px;color:#f36c21;}
+    .login-footer{text-align:center;margin-top:20px;font-size:12px;color:rgba(255,255,255,0.3);}
+    .login-footer a{color:rgba(255,255,255,0.5);}
+    .error-msg{background:rgba(230,57,70,0.15);border:1px solid rgba(230,57,70,0.3);border-radius:8px;padding:10px 14px;font-size:13px;color:#ff8a8a;margin-bottom:16px;display:none;align-items:center;gap:8px;}
+    .error-msg.show{display:flex;}
+  </style>
+</head>
+<body>
+<div class="bg">
+  <div class="bg-grad"></div>
+  <div class="grid-lines"></div>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+</div>
+
+<div class="login-wrap">
+  <div class="login-logo">
+    <div class="ll-icon"><i class="fas fa-tv"></i></div>
+    <div class="ll-title">FUAR<span>TV</span></div>
+    <div class="ll-sub">Yönetim Paneli</div>
+  </div>
+
+  <div class="login-card">
+    <h2>Hoş Geldiniz</h2>
+    <p>Admin paneline erişmek için giriş yapın</p>
+
+    <div class="error-msg" id="errorMsg">
+      <i class="fas fa-exclamation-circle"></i>
+      <span>Kullanıcı adı veya şifre hatalı!</span>
+    </div>
+
+    <div class="form-group">
+      <label>Kullanıcı Adı</label>
+      <div class="input-wrap">
+        <i class="fas fa-user"></i>
+        <input type="text" id="username" placeholder="admin" autocomplete="username"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Şifre</label>
+      <div class="input-wrap">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+        <span class="pw-toggle" onclick="togglePw()"><i class="fas fa-eye" id="eyeIcon"></i></span>
+      </div>
+    </div>
+
+    <div class="form-opts">
+      <label class="remember">
+        <input type="checkbox" id="rememberMe" checked/>
+        Beni hatırla
+      </label>
+      <a href="#" class="forgot">Şifremi unuttum</a>
+    </div>
+
+    <button class="btn-login" id="loginBtn" onclick="doLogin()">
+      <i class="fas fa-sign-in-alt"></i> Giriş Yap
+    </button>
+
+    <div class="divider">DEMO ERİŞİM</div>
+
+    <div class="demo-hint">
+      <i class="fas fa-info-circle"></i>
+      <strong>Admin:</strong> admin / <strong>Şifre:</strong> 1234
+    </div>
+  </div>
+
+  <div class="login-footer">
+    <a href="index.html"><i class="fas fa-arrow-left"></i> Siteye Dön</a> &nbsp;·&nbsp;
+    © 2025 Fuar TV
+  </div>
+</div>
+
+<script>
+  function doLogin() {
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value;
+    const btn = document.getElementById('loginBtn');
+    const err = document.getElementById('errorMsg');
+
+    if (!u || !p) { showError('Lütfen tüm alanları doldurun.'); return; }
+
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Giriş yapılıyor...';
+    err.classList.remove('show');
+
+    setTimeout(() => {
+      if (u === 'admin' && p === '1234') {
+        btn.innerHTML = '<i class="fas fa-check"></i> Başarılı! Yönlendiriliyor...';
+        btn.style.background = 'linear-gradient(135deg,#27ae60,#1a8a4a)';
+        setTimeout(() => { window.location.href = 'admin.html'; }, 800);
+      } else {
+        btn.classList.remove('loading');
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Giriş Yap';
+        showError('Kullanıcı adı veya şifre hatalı!');
+      }
+    }, 1200);
+  }
+
+  function showError(msg) {
+    const err = document.getElementById('errorMsg');
+    err.querySelector('span').textContent = msg;
+    err.classList.add('show');
+  }
+
+  function togglePw() {
+    const inp = document.getElementById('password');
+    const icon = document.getElementById('eyeIcon');
+    if (inp.type === 'password') { inp.type = 'text'; icon.classList.replace('fa-eye','fa-eye-slash'); }
+    else { inp.type = 'password'; icon.classList.replace('fa-eye-slash','fa-eye'); }
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

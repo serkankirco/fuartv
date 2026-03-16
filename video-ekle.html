@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Video Ekle — Fuar TV Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+  <style>
+    /* ---- VİDEO EKLE ÖZEL ---- */
+    .ve-layout{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start;}
+    .ve-panel{background:var(--card-bg);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+    .ve-panel-header{padding:14px 20px;border-bottom:1px solid var(--border);font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;background:var(--main-bg);}
+    .ve-panel-header i{color:var(--accent);}
+    .ve-panel-body{padding:20px;}
+    
+    /* Input alanları genel */
+    .field-group{margin-bottom:16px;}
+    .field-group label{display:block;font-size:12px;font-weight:700;color:var(--text-medium);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.4px;}
+    .field-group input,.field-group select,.field-group textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-dark);background:var(--card-bg);outline:none;transition:all .25s;font-family:inherit;}
+    .field-group input:focus,.field-group select:focus,.field-group textarea:focus{border-color:var(--accent);}
+    
+    /* Video URL & Player */
+    .url-input-wrap{display:flex;gap:8px;}
+    .url-input-wrap input{flex:1;font-size:14px;}
+    .url-btn{padding:0 20px;background:var(--primary);color:#fff;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:var(--transition);white-space:nowrap;}
+    .url-btn:hover{background:var(--accent);}
+    
+    .video-preview-box{background:#000;border-radius:10px;aspect-ratio:16/9;margin-top:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);position:relative;overflow:hidden;}
+    .video-preview-box i{font-size:48px;margin-bottom:12px;opacity:0.5;}
+    .video-preview-box span{font-size:13px;font-weight:600;}
+    .video-frame{position:absolute;inset:0;width:100%;height:100%;border:none;display:none;}
+
+    /* Başlık alanı */
+    .title-input{width:100%;padding:14px 16px;font-size:22px;font-weight:800;color:var(--text-dark);border:2px solid var(--border);border-radius:10px;background:var(--card-bg);outline:none;transition:all .25s;}
+    .title-input:focus{border-color:var(--accent);}
+    
+    /* Thumbnail */
+    .thumb-preview{width:100%;aspect-ratio:16/9;background:var(--main-bg);border:2px dashed var(--border);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-light);cursor:pointer;position:relative;overflow:hidden;transition:all .25s;}
+    .thumb-preview:hover{border-color:var(--accent);color:var(--accent);}
+    .thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;}
+    .thumb-actions{position:absolute;top:8px;right:8px;display:flex;gap:4px;display:none;}
+    .has-thumb .thumb-actions{display:flex;}
+    .has-thumb .thumb-img{display:block;}
+    .ha-btn{width:28px;height:28px;border-radius:6px;background:rgba(0,0,0,0.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;backdrop-filter:blur(4px);}
+    .ha-btn:hover{background:var(--danger);}
+
+    /* Toolbar alt kısım */
+    .save-bar{position:sticky;bottom:0;background:var(--card-bg);border-top:1px solid var(--border);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;z-index:50;}
+    .btn-publish{padding:10px 24px;border-radius:8px;font-size:13px;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:6px;}
+    .btn-publish:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(243,108,33,0.3);}
+  </style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon"><i class="fas fa-tv"></i></div>
+    <div><div class="sb-logo-text">FUAR<span>TV</span></div><div class="sb-logo-sub">Admin Panel</div></div>
+    <button class="sb-collapse" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="sb-user">
+    <div class="sb-avatar">A</div>
+    <div class="sb-user-info"><strong>Admin User</strong><span>Süper Yönetici</span></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-nav-label">ANA MENÜ</div>
+    <a href="admin.html" class="sb-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+    <a href="haber-ekle.html" class="sb-link"><i class="fas fa-newspaper"></i><span>Haberler</span></a>
+    <a href="#" class="sb-link active"><i class="fas fa-video"></i><span>Videolar</span></a>
+    <a href="#" class="sb-link"><i class="fas fa-calendar-alt"></i><span>Fuarlar</span></a>
+    <a href="#" class="sb-link"><i class="fas fa-building"></i><span>Firmalar</span></a>
+  </nav>
+  <div class="sb-footer">
+    <a href="admin-login.html" class="sb-logout"><i class="fas fa-sign-out-alt"></i><span>Çıkış Yap</span></a>
+  </div>
+</aside>
+
+<div class="admin-main" id="adminMain">
+  <header class="admin-topbar">
+    <div class="atb-left">
+      <button class="atb-menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+      <div class="atb-breadcrumb">
+        <a href="admin.html" style="color:var(--text-light)">Dashboard</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;margin:0 8px;color:var(--text-light)"></i>
+        <span>Yeni Video Ekle</span>
+      </div>
+    </div>
+    <div class="atb-right">
+      <button class="atb-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+      <div class="atb-avatar">
+        <div class="atb-av-img">A</div><div><div class="atb-av-name">Admin User</div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-content">
+    <div class="ve-layout">
+
+      <!-- ============ SOL KOLON ============ -->
+      <div>
+        
+        <!-- VİDEO KAYNAĞI -->
+        <div class="ve-panel">
+          <div class="ve-panel-header"><i class="fab fa-youtube"></i> Video Kaynağı</div>
+          <div class="ve-panel-body">
+            <div class="field-group">
+              <label>YouTube veya Vimeo Linki</label>
+              <div class="url-input-wrap">
+                <input type="url" id="videoUrl" placeholder="https://www.youtube.com/watch?v=..."/>
+                <button class="url-btn" onclick="fetchVideoData()"><i class="fas fa-sync-alt"></i> Verileri Çek</button>
+              </div>
+              <p style="font-size:11px;color:var(--text-light);margin-top:6px;">Link yapıştırıp "Verileri Çek" dediğinizde başlık ve kapak resmi otomatik alınır.</p>
+            </div>
+            
+            <div class="video-preview-box" id="vpBox">
+              <i class="fas fa-play-circle"></i>
+              <span>Önizleme görünmüyor</span>
+              <iframe id="vidFrame" class="video-frame" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAŞLIK VE AÇIKLAMA -->
+        <div class="ve-panel">
+          <div class="ve-panel-header"><i class="fas fa-pen"></i> Detaylar</div>
+          <div class="ve-panel-body">
+            <div class="field-group">
+              <label>Video Başlığı</label>
+              <input type="text" class="title-input" id="vidTitle" placeholder="Harika bir başlık girin..."/>
+            </div>
+            <div class="field-group">
+              <label>Kısa Açıklama</label>
+              <textarea rows="4" id="vidDesc" placeholder="Videoda nelerden bahsediliyor?"></textarea>
+            </div>
+            <div class="field-group">
+              <label>Etiketler (Virgülle ayırın)</label>
+              <input type="text" id="vidTags" placeholder="röportaj, teknoloji, fuar 2025..."/>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============ SAĞ KOLON ============ -->
+      <div>
+        
+        <!-- YAYINLAMA -->
+        <div class="ve-panel">
+          <div class="ve-panel-header"><i class="fas fa-paper-plane"></i> Yayın Ayarları</div>
+          <div class="ve-panel-body">
+            <div class="field-group">
+              <label>Durum</label>
+              <select><option>Aktif (Yayında)</option><option>Taslak</option></select>
+            </div>
+            <div class="field-group">
+              <label>Tür</label>
+              <select>
+                <option>Röportaj</option>
+                <option>Fuar Turu</option>
+                <option>Ürün İncelemesi</option>
+                <option>Haber Videosu</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label><input type="checkbox" checked style="width:auto;vertical-align:middle;margin-right:6px;"> Ana sayfada vitrinde göster</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- KAPAK FOTOĞRAFI -->
+        <div class="ve-panel">
+          <div class="ve-panel-header"><i class="fas fa-image"></i> Kapak Resmi (Thumbnail)</div>
+          <div class="ve-panel-body">
+            <div class="thumb-preview" id="thumbPreview" onclick="document.getElementById('thumbUpload').click()">
+              <i class="fas fa-cloud-upload-alt" style="font-size:24px;margin-bottom:8px;"></i>
+              <span style="font-size:12px;">Özel Kapak Yükle</span>
+              <img id="thumbImg" class="thumb-img" src=""/>
+              <div class="thumb-actions">
+                <button type="button" class="ha-btn" onclick="removeThumb(event)" title="Sil"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+            <input type="file" id="thumbUpload" accept="image/*" style="display:none" onchange="handleThumbUpload(event)"/>
+            <p style="font-size:11px;color:var(--text-light);margin-top:8px;text-align:center;">YouTube linki girilirse otomatik çekilir. Yüksek çözünürlük için (1280x720) önerilir.</p>
+          </div>
+        </div>
+
+        <!-- BAĞLANTILI İÇERİK -->
+        <div class="ve-panel">
+          <div class="ve-panel-header"><i class="fas fa-link"></i> İlgili Firma / Fuar</div>
+          <div class="ve-panel-body">
+            <div class="field-group">
+              <label>İlgili Fuar (Opsiyonel)</label>
+              <select>
+                <option>Seçiniz...</option>
+                <option>Hannover Messe 2025</option>
+                <option>CES 2025</option>
+                <option>Turkeybuild</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>İlgili Firma (Opsiyonel)</label>
+              <input type="text" placeholder="Firma adı ara..."/>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="save-bar">
+    <div style="font-size:13px;color:var(--text-light);">Tüm alanları kontrol ettikten sonra yayınlayabilirsiniz.</div>
+    <button class="btn-publish" onclick="publishVideo()"><i class="fas fa-video"></i> Videoyu Yayınla</button>
+  </div>
+</div>
+
+<div class="admin-toast" id="adminToast"></div>
+
+<script src="video-ekle.js"></script>
+</body>
+</html>

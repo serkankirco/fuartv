@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Firma Ekle — Fuar TV Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+  <style>
+    /* ---- FİRMA EKLE ÖZEL ---- */
+    .fe-layout{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;}
+    .fe-panel{background:var(--card-bg);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+    .fe-panel-header{padding:14px 20px;border-bottom:1px solid var(--border);font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;background:var(--main-bg);}
+    .fe-panel-header i{color:var(--accent);}
+    .fe-panel-body{padding:20px;}
+
+    /* Input Alanları */
+    .field-group{margin-bottom:16px;}
+    .field-group label{display:block;font-size:12px;font-weight:700;color:var(--text-medium);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.4px;}
+    .field-group input,.field-group select,.field-group textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-dark);background:var(--card-bg);outline:none;transition:all .25s;font-family:inherit;}
+    .field-group input:focus,.field-group select:focus,.field-group textarea:focus{border-color:var(--accent);}
+    
+    .input-icon-wrap{position:relative;}
+    .input-icon-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-light);font-size:14px;}
+    .input-icon-wrap input{padding-left:38px;}
+
+    /* Firma Başlık & Slug */
+    .title-input{width:100%;padding:16px;font-size:22px;font-weight:800;color:var(--text-dark);border:2px solid var(--border);border-radius:10px;background:var(--card-bg);outline:none;transition:all .25s;}
+    .title-input:focus{border-color:var(--accent);}
+    .slug-row{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--main-bg);border:1px solid var(--border);border-radius:8px;padding:8px 14px;}
+    .slug-prefix{font-size:12px;color:var(--text-light);white-space:nowrap;}
+    .slug-input{flex:1;border:none;background:none;font-size:13px;color:var(--accent);font-weight:600;outline:none;}
+    .slug-edit{font-size:12px;color:var(--text-medium);cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card-bg);}
+    .slug-edit:hover{background:var(--primary);color:#fff;}
+
+    /* Content editable */
+    .editor-toolbar{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--border);background:var(--main-bg);}
+    .et-btn{width:32px;height:32px;border-radius:6px;background:var(--card-bg);border:1px solid var(--border);color:var(--text-medium);font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+    .et-btn:hover{background:var(--primary);color:#fff;}
+    .content-editor{min-height:200px;padding:20px;outline:none;font-size:14px;line-height:1.7;color:var(--text-dark);}
+    .content-editor:empty::before{content:attr(data-placeholder);color:var(--text-light);}
+
+    /* İletişim Grid */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    
+    /* Logo Upload */
+    .logo-upload-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+    .logo-preview{width:160px;height:160px;border-radius:16px;background:var(--main-bg);border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-light);cursor:pointer;position:relative;overflow:hidden;transition:all .25s;}
+    .logo-preview:hover{border-color:var(--accent);color:var(--accent);}
+    .logo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;display:none;padding:10px;}
+    .has-logo .logo-img{display:block;}
+    .has-logo .logo-placeholder{display:none;}
+    .logo-remove{position:absolute;top:8px;right:8px;width:28px;height:28px;background:rgba(230,57,70,0.9);color:#fff;border-radius:6px;display:none;align-items:center;justify-content:center;font-size:12px;z-index:2;}
+    .logo-preview:hover .has-logo .logo-remove{display:flex;}
+
+    /* Premium Checkbox */
+    .premium-box{background:linear-gradient(135deg,rgba(244,196,48,0.1),rgba(243,108,33,0.1));border:1px solid rgba(244,196,48,0.3);border-radius:10px;padding:16px;display:flex;align-items:center;gap:12px;margin-top:10px;}
+    .premium-box i{font-size:24px;color:#d4a017;}
+    .premium-box div p{font-size:13px;font-weight:700;color:var(--text-dark);}
+    .premium-box div span{font-size:11px;color:var(--text-medium);}
+    
+    /* Save bar */
+    .save-bar{position:sticky;bottom:0;background:var(--card-bg);border-top:1px solid var(--border);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;z-index:50;}
+    .btn-publish{padding:10px 24px;border-radius:8px;font-size:13px;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:6px;}
+    .btn-publish:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(243,108,33,0.3);}
+
+    @media(max-width:900px){ .fe-layout{grid-template-columns:1fr;} .contact-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon"><i class="fas fa-tv"></i></div>
+    <div><div class="sb-logo-text">FUAR<span>TV</span></div><div class="sb-logo-sub">Admin Panel</div></div>
+    <button class="sb-collapse" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="sb-user">
+    <div class="sb-avatar">A</div>
+    <div class="sb-user-info"><strong>Admin User</strong><span>Süper Yönetici</span></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-nav-label">ANA MENÜ</div>
+    <a href="admin.html" class="sb-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+    <a href="haber-ekle.html" class="sb-link"><i class="fas fa-newspaper"></i><span>Haberler</span></a>
+    <a href="video-ekle.html" class="sb-link"><i class="fas fa-video"></i><span>Videolar</span></a>
+    <a href="#" class="sb-link"><i class="fas fa-calendar-alt"></i><span>Fuarlar</span></a>
+    <a href="#" class="sb-link active"><i class="fas fa-building"></i><span>Firmalar</span></a>
+  </nav>
+</aside>
+
+<div class="admin-main" id="adminMain">
+  <header class="admin-topbar">
+    <div class="atb-left">
+      <button class="atb-menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+      <div class="atb-breadcrumb">
+        <a href="admin.html" style="color:var(--text-light)">Dashboard</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;margin:0 8px;color:var(--text-light)"></i>
+        <span>Yeni Firma Ekle</span>
+      </div>
+    </div>
+    <div class="atb-right">
+      <button class="atb-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+      <div class="atb-avatar">
+        <div class="atb-av-img">A</div><div><div class="atb-av-name">Admin User</div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-content">
+    <div class="fe-layout">
+
+      <!-- ============ SOL KOLON ============ -->
+      <div>
+        
+        <!-- FİRMA BİLGİLERİ -->
+        <div class="fe-panel">
+          <div class="fe-panel-body">
+            <input type="text" class="title-input" id="firmaAdi" placeholder="Firma Adı" oninput="generateSlug()"/>
+            <div class="slug-row">
+              <span class="slug-prefix">fuartv.com.tr/firma/</span>
+              <input type="text" class="slug-input" id="firmaSlug" placeholder="firma-slug-url"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- HAKKINDA -->
+        <div class="fe-panel">
+          <div class="fe-panel-header"><i class="fas fa-info-circle"></i> Firma Hakkında</div>
+          <div class="editor-toolbar">
+            <button class="et-btn" onclick="document.execCommand('bold')"><i class="fas fa-bold"></i></button>
+            <button class="et-btn" onclick="document.execCommand('italic')"><i class="fas fa-italic"></i></button>
+            <button class="et-btn" onclick="document.execCommand('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
+          </div>
+          <div class="content-editor" id="firmaHakkinda" contenteditable="true" data-placeholder="Firmanın tarihçesi, üretim kapasitesi ve vizyonu hakkında bilgiler girin..."></div>
+        </div>
+
+        <!-- İLETİŞİM & KONUM -->
+        <div class="fe-panel">
+          <div class="fe-panel-header"><i class="fas fa-address-card"></i> İletişim Bilgileri</div>
+          <div class="fe-panel-body">
+            <div class="contact-grid">
+              <div class="field-group">
+                <label>E-Posta Adresi</label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-envelope"></i>
+                  <input type="email" placeholder="info@firma.com"/>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Telefon</label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-phone"></i>
+                  <input type="tel" placeholder="+90 (___) ___ __ __"/>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Web Sitesi</label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-globe"></i>
+                  <input type="url" placeholder="https://www.firmaadi.com"/>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Google Maps Embed (Harita)</label>
+                <div class="input-icon-wrap">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <input type="text" placeholder="<iframe src='...'></iframe>"/>
+                </div>
+              </div>
+            </div>
+            <div class="field-group" style="margin-top:10px;">
+              <label>Açık Adres</label>
+              <textarea rows="2" placeholder="Merkez ofis / Fabrika adresi"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOSYAL MEDYA -->
+        <div class="fe-panel">
+          <div class="fe-panel-header"><i class="fas fa-share-alt"></i> Sosyal Medya</div>
+          <div class="fe-panel-body contact-grid">
+            <div class="field-group">
+              <label>LinkedIn</label>
+              <div class="input-icon-wrap"><i class="fab fa-linkedin" style="color:#0a66c2"></i><input type="url" placeholder="LinkedIn URL"/></div>
+            </div>
+            <div class="field-group">
+              <label>Instagram</label>
+              <div class="input-icon-wrap"><i class="fab fa-instagram" style="color:#e1306c"></i><input type="url" placeholder="Instagram URL"/></div>
+            </div>
+            <div class="field-group">
+              <label>Twitter / X</label>
+              <div class="input-icon-wrap"><i class="fa-brands fa-x-twitter" style="color:#14171a"></i><input type="url" placeholder="X URL"/></div>
+            </div>
+            <div class="field-group">
+              <label>YouTube Video (Tanıtım)</label>
+              <div class="input-icon-wrap"><i class="fab fa-youtube" style="color:#ff0000"></i><input type="url" placeholder="Firma tanıtım filmi URL"/></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============ SAĞ KOLON ============ -->
+      <div>
+        
+        <!-- LOGO YÜKLEME -->
+        <div class="fe-panel">
+          <div class="fe-panel-header"><i class="fas fa-camera"></i> Firma Logosu</div>
+          <div class="fe-panel-body logo-upload-wrap">
+            <div class="logo-preview" id="logoPreview" onclick="document.getElementById('logoInput').click()">
+              <div class="logo-placeholder" style="text-align:center;">
+                <i class="fas fa-image" style="font-size:32px;margin-bottom:8px;"></i>
+                <div style="font-size:12px;">Logo Yükle</div>
+                <div style="font-size:10px;opacity:0.7;margin-top:4px;">(Max 2MB, Kare)</div>
+              </div>
+              <img id="logoImg" class="logo-img" src=""/>
+              <div class="logo-remove" onclick="removeLogo(event)"><i class="fas fa-trash"></i></div>
+            </div>
+            <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="handleLogoChange(event)"/>
+          </div>
+        </div>
+
+        <!-- SEKTÖR & KATEGORİ -->
+        <div class="fe-panel">
+          <div class="fe-panel-header"><i class="fas fa-tags"></i> Segmentasyon</div>
+          <div class="fe-panel-body">
+            <div class="field-group">
+              <label>Sektör</label>
+              <select>
+                <option>Seçiniz...</option>
+                <option>Otomasyon & Robotik</option>
+                <option>Makine & Metal İşleme</option>
+                <option>Tarım Endüstrisi</option>
+                <option>Medikal & Sağlık</option>
+                <option>Yazılım & Bilişim</option>
+                <option>İnşaat Malzemeleri</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Katıldığı Fuarlar (Virgülle ayırın)</label>
+              <input type="text" placeholder="Hannover Messe, WIN Eurasia..."/>
+            </div>
+            <div class="field-group">
+              <label>Menşei Ülke</label>
+              <select>
+                <option>Türkiye</option>
+                <option>Almanya</option>
+                <option>ABD</option>
+                <option>İtalya</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- YAYIN & PREMIUM -->
+        <div class="fe-panel">
+          <div class="fe-panel-header"><i class="fas fa-check-circle"></i> Yayın Ayarları</div>
+          <div class="fe-panel-body">
+            <div class="field-group">
+              <label>Durum</label>
+              <select><option>Aktif (Yayında)</option><option>Taslak</option></select>
+            </div>
+            
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;margin-top:20px;">
+              <input type="checkbox" style="width:16px;height:16px;accent-color:var(--accent);"/>
+              Premium Firma Profili
+            </label>
+            <div class="premium-box">
+              <i class="fas fa-crown"></i>
+              <div>
+                <p>Onaylı rozet, öncelikli sıralama ve reklamsız sayfa.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="save-bar">
+    <div style="font-size:13px;color:var(--text-light);">Firma profili fuar rehberinde gösterilecektir.</div>
+    <button class="btn-publish" onclick="publishFirma()"><i class="fas fa-building"></i> Firmayı Kaydet</button>
+  </div>
+</div>
+
+<div class="admin-toast" id="adminToast"></div>
+
+<script src="firma-ekle.js"></script>
+</body>
+</html>

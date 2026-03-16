@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Haber Ekle — Fuar TV Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+  <style>
+    /* ---- HABER EKLE ÖZEL ---- */
+    .he-layout{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start;}
+    .he-panel{background:var(--card-bg);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+    .he-panel-header{padding:14px 20px;border-bottom:1px solid var(--border);font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;background:var(--main-bg);}
+    .he-panel-header i{color:var(--accent);}
+    .he-panel-body{padding:20px;}
+    /* Başlık alanı */
+    .title-input{width:100%;padding:14px 16px;font-size:22px;font-weight:800;color:var(--text-dark);border:2px solid var(--border);border-radius:10px;background:var(--card-bg);outline:none;transition:all .25s;font-family:inherit;}
+    .title-input:focus{border-color:var(--accent);}
+    .title-input::placeholder{color:var(--text-light);font-weight:400;}
+    /* SEO Slug */
+    .slug-row{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--main-bg);border:1px solid var(--border);border-radius:8px;padding:8px 14px;}
+    .slug-prefix{font-size:12px;color:var(--text-light);white-space:nowrap;}
+    .slug-input{flex:1;border:none;background:none;font-size:13px;color:var(--accent);font-weight:600;outline:none;font-family:inherit;}
+    .slug-edit{font-size:12px;color:var(--text-light);cursor:pointer;padding:3px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card-bg);}
+    .slug-edit:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+    /* Editor toolbar */
+    .editor-toolbar{display:flex;gap:4px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--border);background:var(--main-bg);}
+    .et-btn{width:32px;height:32px;border-radius:6px;background:var(--card-bg);border:1px solid var(--border);color:var(--text-medium);font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+    .et-btn:hover,.et-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+    .et-sep{width:1px;height:28px;background:var(--border);margin:0 4px;align-self:center;}
+    .et-select{padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:var(--card-bg);color:var(--text-medium);cursor:pointer;font-family:inherit;}
+    /* Content editable */
+    .content-editor{min-height:380px;padding:20px;outline:none;font-size:15px;line-height:1.8;color:var(--text-dark);}
+    .content-editor:empty::before{content:attr(data-placeholder);color:var(--text-light);}
+    .content-editor h2{font-size:20px;font-weight:800;margin:20px 0 10px;}
+    .content-editor h3{font-size:17px;font-weight:700;margin:16px 0 8px;}
+    .content-editor p{margin-bottom:12px;}
+    .content-editor blockquote{border-left:4px solid var(--accent);padding:10px 16px;background:rgba(243,108,33,0.06);border-radius:0 8px 8px 0;margin:16px 0;font-style:italic;}
+    .content-editor ul,.content-editor ol{margin:10px 0 10px 24px;}
+    /* Word count */
+    .editor-footer{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--border);background:var(--main-bg);font-size:12px;color:var(--text-light);}
+    /* Görsel yükleme */
+    .img-drop-zone{border:2px dashed var(--border);border-radius:12px;padding:32px 20px;text-align:center;cursor:pointer;transition:all .25s;background:var(--main-bg);}
+    .img-drop-zone:hover,.img-drop-zone.dragover{border-color:var(--accent);background:rgba(243,108,33,0.05);}
+    .img-drop-zone i{font-size:36px;color:var(--border);margin-bottom:10px;display:block;transition:all .25s;}
+    .img-drop-zone:hover i,.img-drop-zone.dragover i{color:var(--accent);}
+    .img-drop-zone p{font-size:13px;color:var(--text-light);margin-bottom:6px;}
+    .img-drop-zone span{font-size:11px;color:var(--text-light);}
+    .img-drop-zone .browse-btn{display:inline-block;margin-top:12px;padding:8px 20px;background:var(--primary);color:#fff;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:all .25s;}
+    .img-drop-zone .browse-btn:hover{background:var(--accent);}
+    /* Görsel önizleme */
+    .img-preview-wrap{position:relative;border-radius:12px;overflow:hidden;display:none;}
+    .img-preview-wrap img{width:100%;height:180px;object-fit:cover;display:block;}
+    .img-preview-wrap.show{display:block;}
+    .img-preview-actions{position:absolute;top:8px;right:8px;display:flex;gap:6px;}
+    .ipa-btn{width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;transition:all .25s;}
+    .ipa-btn:hover{background:var(--danger);}
+    .img-meta{margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+    .img-meta input{padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;color:var(--text-dark);background:var(--card-bg);outline:none;font-family:inherit;}
+    .img-meta input:focus{border-color:var(--accent);}
+    /* Galeri */
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+    .gallery-item{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:1;background:var(--main-bg);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;}
+    .gallery-item:hover{border-color:var(--accent);}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;}
+    .gallery-item .gi-remove{position:absolute;top:4px;right:4px;width:22px;height:22px;background:rgba(230,57,70,0.85);color:#fff;border-radius:4px;display:none;align-items:center;justify-content:center;font-size:11px;cursor:pointer;}
+    .gallery-item:hover .gi-remove{display:flex;}
+    .gallery-add{border-style:dashed;color:var(--text-light);font-size:22px;}
+    .gallery-add:hover{color:var(--accent);border-color:var(--accent);}
+    /* SEO Panel */
+    .seo-score{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);}
+    .seo-meter{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+    .seo-meter-fill{height:100%;border-radius:4px;transition:width .5s ease;}
+    .seo-meter-fill.good{background:#27ae60;}
+    .seo-meter-fill.ok{background:#f4c430;}
+    .seo-meter-fill.bad{background:#e63946;}
+    .seo-badge{font-size:11px;font-weight:800;padding:3px 10px;border-radius:10px;}
+    .seo-good{background:rgba(39,174,96,0.1);color:#27ae60;}
+    .seo-ok{background:rgba(244,196,48,0.1);color:#d4a017;}
+    .seo-bad{background:rgba(230,57,70,0.1);color:#e63946;}
+    .seo-checklist{padding:14px 20px;display:flex;flex-direction:column;gap:8px;}
+    .seo-check{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-medium);}
+    .seo-check i{flex-shrink:0;margin-top:1px;font-size:13px;}
+    .seo-check.pass i{color:#27ae60;}
+    .seo-check.warn i{color:#f4c430;}
+    .seo-check.fail i{color:#e63946;}
+    /* Form fields */
+    .field-group{margin-bottom:16px;}
+    .field-group label{display:block;font-size:12px;font-weight:700;color:var(--text-medium);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.4px;}
+    .field-group label span{color:var(--danger);}
+    .field-group input,.field-group select,.field-group textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-dark);background:var(--card-bg);outline:none;transition:all .25s;font-family:inherit;}
+    .field-group input:focus,.field-group select:focus,.field-group textarea:focus{border-color:var(--accent);}
+    .field-count{font-size:11px;color:var(--text-light);text-align:right;margin-top:3px;}
+    .field-count.warn{color:#f4c430;}
+    .field-count.good{color:#27ae60;}
+    .field-count.bad{color:#e63946;}
+    /* SERP Preview */
+    .serp-preview{background:var(--main-bg);border-radius:10px;padding:14px;font-family:'Arial',sans-serif;margin-top:16px;}
+    .serp-url{font-size:12px;color:#0d652d;margin-bottom:3px;}
+    .serp-title{font-size:18px;color:#1a0dab;font-weight:400;margin-bottom:4px;line-height:1.3;}
+    .dark-mode .serp-title{color:#8ab4f8;}
+    .dark-mode .serp-url{color:#81c995;}
+    .serp-desc{font-size:13px;color:#545454;line-height:1.5;}
+    .dark-mode .serp-desc{color:#bdc1c6;}
+    /* Tag input */
+    .tag-input-wrap{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1.5px solid var(--border);border-radius:8px;background:var(--card-bg);cursor:text;min-height:42px;align-items:center;}
+    .tag-input-wrap:focus-within{border-color:var(--accent);}
+    .tag-pill{display:flex;align-items:center;gap:4px;background:rgba(10,36,99,0.1);color:#0a2463;border-radius:4px;padding:3px 8px;font-size:12px;font-weight:600;cursor:default;}
+    .tag-pill button{background:none;border:none;cursor:pointer;color:inherit;font-size:12px;padding:0;line-height:1;}
+    .tag-input-real{border:none;outline:none;background:none;font-size:13px;font-family:inherit;min-width:80px;flex:1;}
+    /* Save bar */
+    .save-bar{position:sticky;bottom:0;background:var(--card-bg);border-top:1px solid var(--border);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;z-index:50;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+    .save-bar-left{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text-light);}
+    .save-bar-right{display:flex;gap:8px;}
+    .btn-draft{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;background:var(--main-bg);border:1.5px solid var(--border);color:var(--text-medium);cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:6px;}
+    .btn-draft:hover{background:var(--border);}
+    .btn-preview-pub{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;background:var(--main-bg);border:1.5px solid var(--border);color:var(--text-medium);cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:6px;}
+    .btn-preview-pub:hover{background:var(--main-bg);}
+    .btn-publish{padding:9px 22px;border-radius:8px;font-size:13px;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:6px;}
+    .btn-publish:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(243,108,33,0.35);}
+    /* Autosave */
+    .autosave-status{display:flex;align-items:center;gap:6px;font-size:12px;}
+    .as-dot{width:8px;height:8px;border-radius:50%;}
+    .as-saved .as-dot{background:#27ae60;}
+    .as-saving .as-dot{background:#f4c430;animation:pulse 1s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+    /* Focus keyword */
+    .focus-kw-wrap{position:relative;}
+    .kw-suggestions{position:absolute;top:100%;left:0;right:0;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);z-index:10;display:none;}
+    .kw-suggestions.open{display:block;}
+    .kw-sug-item{padding:8px 12px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--border);}
+    .kw-sug-item:last-child{border-bottom:none;}
+    .kw-sug-item:hover{background:var(--main-bg);color:var(--accent);}
+  </style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon"><i class="fas fa-tv"></i></div>
+    <div><div class="sb-logo-text">FUAR<span>TV</span></div><div class="sb-logo-sub">Admin Panel</div></div>
+    <button class="sb-collapse" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="sb-user">
+    <div class="sb-avatar">A</div>
+    <div class="sb-user-info"><strong>Admin User</strong><span>Süper Yönetici</span></div>
+    <div class="sb-user-status"></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-nav-label">ANA MENÜ</div>
+    <a href="admin.html" class="sb-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+    <a href="#" class="sb-link active"><i class="fas fa-newspaper"></i><span>Haberler</span></a>
+    <a href="#" class="sb-link"><i class="fas fa-video"></i><span>Videolar</span></a>
+    <a href="#" class="sb-link"><i class="fas fa-calendar-alt"></i><span>Fuarlar</span></a>
+    <a href="#" class="sb-link"><i class="fas fa-building"></i><span>Firmalar</span></a>
+    <div class="sb-nav-label">YÖNETİM</div>
+    <a href="#" class="sb-link"><i class="fas fa-users"></i><span>Kullanıcılar</span></a>
+    <a href="#" class="sb-link"><i class="fas fa-comments"></i><span>Yorumlar</span><span class="sb-badge sb-badge-red">5</span></a>
+    <a href="#" class="sb-link"><i class="fas fa-images"></i><span>Medya</span></a>
+    <div class="sb-nav-label">SİSTEM</div>
+    <a href="#" class="sb-link"><i class="fas fa-cog"></i><span>Ayarlar</span></a>
+    <a href="index.html" class="sb-link" target="_blank"><i class="fas fa-external-link-alt"></i><span>Siteyi Görüntüle</span></a>
+  </nav>
+  <div class="sb-footer">
+    <a href="admin-login.html" class="sb-logout"><i class="fas fa-sign-out-alt"></i><span>Çıkış Yap</span></a>
+  </div>
+</aside>
+
+<div class="admin-main" id="adminMain">
+  <header class="admin-topbar">
+    <div class="atb-left">
+      <button class="atb-menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+      <div class="atb-breadcrumb">
+        <a href="admin.html" style="color:var(--text-light)">Dashboard</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;margin:0 8px;color:var(--text-light)"></i>
+        <a href="#" style="color:var(--text-light)">Haberler</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;margin:0 8px;color:var(--text-light)"></i>
+        <span>Yeni Haber</span>
+      </div>
+    </div>
+    <div class="atb-right">
+      <div class="autosave-status as-saved" id="autosaveStatus">
+        <div class="as-dot"></div>
+        <span id="autosaveText">Kaydedildi</span>
+      </div>
+      <button class="atb-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+      <div class="atb-avatar">
+        <div class="atb-av-img">A</div>
+        <div><div class="atb-av-name">Admin User</div><div class="atb-av-role">Süper Yönetici</div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-content">
+    <div class="he-layout">
+
+      <!-- ========= SOL KOLON ========= -->
+      <div>
+
+        <!-- BAŞLIK -->
+        <div class="he-panel">
+          <div class="he-panel-body" style="padding:20px;">
+            <input type="text" class="title-input" id="haberBaslik" placeholder="Haber başlığını buraya girin..." oninput="onTitleChange()"/>
+            <div class="slug-row">
+              <span class="slug-prefix">fuartv.com.tr/haber/</span>
+              <input type="text" class="slug-input" id="haberSlug" placeholder="url-slug-buraya"/>
+              <button class="slug-edit" onclick="regenerateSlug()"><i class="fas fa-sync-alt"></i> Yenile</button>
+              <button class="slug-edit" onclick="editSlug()"><i class="fas fa-pen"></i> Düzenle</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- İÇERİK EDİTÖRÜ -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-pen-nib"></i> İçerik</div>
+          <div class="editor-toolbar">
+            <select class="et-select" onchange="formatBlock(this.value)" id="headingSelect">
+              <option value="p">Paragraf</option>
+              <option value="h2">Başlık 2</option>
+              <option value="h3">Başlık 3</option>
+              <option value="h4">Başlık 4</option>
+            </select>
+            <div class="et-sep"></div>
+            <button class="et-btn" onclick="execCmd('bold')" title="Kalın (Ctrl+B)"><i class="fas fa-bold"></i></button>
+            <button class="et-btn" onclick="execCmd('italic')" title="İtalik (Ctrl+I)"><i class="fas fa-italic"></i></button>
+            <button class="et-btn" onclick="execCmd('underline')" title="Altı Çizili"><i class="fas fa-underline"></i></button>
+            <button class="et-btn" onclick="execCmd('strikeThrough')" title="Üstü Çizili"><i class="fas fa-strikethrough"></i></button>
+            <div class="et-sep"></div>
+            <button class="et-btn" onclick="execCmd('insertUnorderedList')" title="Madde Listesi"><i class="fas fa-list-ul"></i></button>
+            <button class="et-btn" onclick="execCmd('insertOrderedList')" title="Numaralı Liste"><i class="fas fa-list-ol"></i></button>
+            <button class="et-btn" onclick="insertBlockquote()" title="Alıntı"><i class="fas fa-quote-left"></i></button>
+            <div class="et-sep"></div>
+            <button class="et-btn" onclick="execCmd('justifyLeft')" title="Sola Hizala"><i class="fas fa-align-left"></i></button>
+            <button class="et-btn" onclick="execCmd('justifyCenter')" title="Ortala"><i class="fas fa-align-center"></i></button>
+            <button class="et-btn" onclick="execCmd('justifyRight')" title="Sağa Hizala"><i class="fas fa-align-right"></i></button>
+            <div class="et-sep"></div>
+            <button class="et-btn" onclick="insertLink()" title="Link Ekle"><i class="fas fa-link"></i></button>
+            <button class="et-btn" onclick="insertInlineImage()" title="İçine Görsel Ekle"><i class="fas fa-image"></i></button>
+            <div class="et-sep"></div>
+            <button class="et-btn" onclick="execCmd('undo')" title="Geri Al (Ctrl+Z)"><i class="fas fa-undo"></i></button>
+            <button class="et-btn" onclick="execCmd('redo')" title="İleri Al (Ctrl+Y)"><i class="fas fa-redo"></i></button>
+            <div class="et-sep"></div>
+            <button class="et-btn" onclick="clearFormat()" title="Formatı Temizle"><i class="fas fa-remove-format"></i></button>
+          </div>
+          <div class="content-editor" id="contentEditor" contenteditable="true" 
+               data-placeholder="Haber içeriğini buraya yazın... SEO için en az 300 kelime önerilir."
+               oninput="onContentChange()"></div>
+          <div class="editor-footer">
+            <div><i class="fas fa-keyboard"></i> <span id="wordCount">0</span> kelime · <span id="charCount">0</span> karakter · Tahmini okuma: <span id="readTime">0</span> dk</div>
+            <div id="seoWordStatus" style="font-size:12px;color:var(--text-light);">300+ kelime için <span style="color:var(--accent)">0</span> kelime daha gerekli</div>
+          </div>
+        </div>
+
+        <!-- ÖZET -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-align-left"></i> Haber Özeti / Girizgah</div>
+          <div class="he-panel-body">
+            <textarea id="haberOzet" rows="3" placeholder="Haberin kısa özeti. Bu metin öne çıkan haberlerde ve sosyal medya paylaşımlarında kullanılır." oninput="updateSerpDesc()" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-dark);background:var(--card-bg);outline:none;resize:vertical;font-family:inherit;"></textarea>
+            <div class="field-count" id="ozetCount">0 / 160 karakter</div>
+          </div>
+        </div>
+
+        <!-- SEO META PANEL -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-search"></i> SEO Ayarları</div>
+          <!-- SEO Skoru -->
+          <div class="seo-score">
+            <div class="seo-meter"><div class="seo-meter-fill ok" id="seoMeterFill" style="width:35%"></div></div>
+            <span class="seo-badge seo-ok" id="seoBadge">Orta</span>
+            <span style="font-size:12px;color:var(--text-light);" id="seoScoreText">35/100</span>
+          </div>
+          <!-- Checklist -->
+          <div class="seo-checklist" id="seoChecklist">
+            <div class="seo-check fail" id="chk-baslik"><i class="fas fa-times-circle"></i> Odak anahtar kelime başlıkta yok</div>
+            <div class="seo-check fail" id="chk-slug"><i class="fas fa-times-circle"></i> Slug oluşturulmadı</div>
+            <div class="seo-check fail" id="chk-content"><i class="fas fa-times-circle"></i> İçerik 300 kelimenin altında</div>
+            <div class="seo-check fail" id="chk-meta"><i class="fas fa-times-circle"></i> Meta açıklama girilmedi</div>
+            <div class="seo-check fail" id="chk-image"><i class="fas fa-times-circle"></i> Öne çıkan görsel yüklenmedi</div>
+            <div class="seo-check fail" id="chk-alt"><i class="fas fa-times-circle"></i> Görsel alt metni girilmedi</div>
+          </div>
+
+          <div class="he-panel-body" style="border-top:1px solid var(--border);">
+            <!-- Odak Anahtar Kelime -->
+            <div class="field-group focus-kw-wrap">
+              <label>🎯 Odak Anahtar Kelime</label>
+              <input type="text" id="focusKeyword" placeholder="örn: Hannover Messe 2025" oninput="onFocusKwChange()"/>
+              <div class="kw-suggestions" id="kwSuggestions"></div>
+            </div>
+
+            <!-- Meta Başlık -->
+            <div class="field-group">
+              <label>Meta Başlık (Title Tag) <span>*</span></label>
+              <input type="text" id="metaTitle" placeholder="Sayfanın tarayıcı sekmesinde görünen başlık (50-60 karakter)" oninput="updateSerp();checkMetaTitle()"/>
+              <div class="field-count" id="metaTitleCount">0 / 60 karakter</div>
+            </div>
+
+            <!-- Meta Açıklama -->
+            <div class="field-group">
+              <label>Meta Açıklama (Description) <span>*</span></label>
+              <textarea id="metaDesc" rows="2" placeholder="Arama sonuçlarında görünen açıklama (130-160 karakter)" oninput="updateSerp();checkMetaDesc()" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-dark);background:var(--card-bg);outline:none;resize:vertical;font-family:inherit;"></textarea>
+              <div class="field-count" id="metaDescCount">0 / 160 karakter</div>
+            </div>
+
+            <!-- SERP Preview -->
+            <label style="font-size:12px;font-weight:700;color:var(--text-medium);text-transform:uppercase;letter-spacing:0.4px;">Google Arama Önizlemesi</label>
+            <div class="serp-preview">
+              <div class="serp-url" id="serpUrl">fuartv.com.tr › haber › <span id="serpSlug">url-slug-buraya</span></div>
+              <div class="serp-title" id="serpTitle">Sayfa başlığı burada görünür...</div>
+              <div class="serp-desc" id="serpDesc">Meta açıklama burada görünür. Kullanıcılar arama sonuçlarında bu metni okuyarak sayfayı tıklamaya karar verir.</div>
+            </div>
+
+            <!-- Kanonik URL -->
+            <div class="field-group" style="margin-top:16px;">
+              <label>Kanonik URL</label>
+              <input type="url" id="canonicalUrl" placeholder="https://fuartv.com.tr/haber/..."/>
+            </div>
+
+            <!-- Robot Direktifleri -->
+            <div class="field-group">
+              <label>Robot Direktifleri</label>
+              <select id="robotsMeta">
+                <option value="index,follow">index, follow (Standart - Önerilen)</option>
+                <option value="noindex,follow">noindex, follow (İndeksleme)</option>
+                <option value="index,nofollow">index, nofollow (Link takip etme)</option>
+                <option value="noindex,nofollow">noindex, nofollow (Tam engel)</option>
+              </select>
+            </div>
+
+            <!-- Schema Type -->
+            <div class="field-group">
+              <label>Schema.org Türü</label>
+              <select id="schemaType">
+                <option value="NewsArticle">NewsArticle (Haber Makalesi)</option>
+                <option value="Article">Article (Genel Makale)</option>
+                <option value="BlogPosting">BlogPosting (Blog Yazısı)</option>
+                <option value="Event">Event (Etkinlik)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- OPEN GRAPH / SOSYAL MEDYA -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-share-alt"></i> Sosyal Medya (Open Graph)</div>
+          <div class="he-panel-body">
+            <div class="field-group">
+              <label>OG Başlık <span style="font-weight:400;color:var(--text-light);font-size:11px;">(Boş bırakırsanız meta başlık kullanılır)</span></label>
+              <input type="text" id="ogTitle" placeholder="Facebook/Twitter paylaşım başlığı"/>
+            </div>
+            <div class="field-group">
+              <label>OG Açıklama</label>
+              <textarea rows="2" id="ogDesc" placeholder="Sosyal medya paylaşım açıklaması" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-dark);background:var(--card-bg);outline:none;resize:vertical;font-family:inherit;"></textarea>
+            </div>
+            <div class="field-group">
+              <label>OG Görsel URL <span style="font-weight:400;color:var(--text-light);font-size:11px;">(önerilen: 1200x630px)</span></label>
+              <div style="display:flex;gap:8px;">
+                <input type="url" id="ogImage" placeholder="https://...jpg" style="flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-dark);background:var(--card-bg);outline:none;"/>
+                <button style="padding:9px 14px;border-radius:8px;background:var(--primary);color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;" onclick="useFeatureImage()"><i class="fas fa-image"></i> Öne Çıkandan Al</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /sol kolon -->
+
+      <!-- ========= SAĞ KOLON ========= -->
+      <div>
+
+        <!-- YAYINLAMA -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-paper-plane"></i> Yayınlama</div>
+          <div class="he-panel-body">
+            <div class="field-group">
+              <label>Durum</label>
+              <select id="haberDurum">
+                <option value="draft">📝 Taslak</option>
+                <option value="review">🔍 İncelemeye Gönder</option>
+                <option value="scheduled">⏰ Zamanla</option>
+                <option value="published">✅ Yayınla</option>
+              </select>
+            </div>
+            <div class="field-group" id="scheduleRow" style="display:none;">
+              <label>Yayın Zamanı</label>
+              <input type="datetime-local" id="scheduleTime"/>
+            </div>
+            <div class="field-group">
+              <label>Görünürlük</label>
+              <select id="haberGorunum">
+                <option>🌍 Herkese Açık</option>
+                <option>🔒 Sadece Üyeler</option>
+                <option>👑 Premium</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Yazar</label>
+              <select>
+                <option>Ahmet Yılmaz (Sanayi Editörü)</option>
+                <option>Zeynep Koç (Teknoloji Editörü)</option>
+                <option>Mehmet Demir (Tarım Editörü)</option>
+                <option>Admin User</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÖNE ÇIKAN GÖRSEL -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-image"></i> Öne Çıkan Görsel</div>
+          <div class="he-panel-body">
+            <!-- Drop Zone -->
+            <div class="img-drop-zone" id="dropZone" 
+                 ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)"
+                 onclick="document.getElementById('fileInput').click()">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p><strong>Görseli buraya sürükle & bırak</strong></p>
+              <span>veya</span>
+              <div class="browse-btn"><i class="fas fa-folder-open"></i> Dosya Seç</div>
+              <p style="margin-top:8px;font-size:11px;">JPG, PNG, WebP · Maks 5MB · Min 1200x630px önerilir</p>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="onFileSelect(event)"/>
+
+            <!-- Önizleme -->
+            <div class="img-preview-wrap" id="imgPreviewWrap">
+              <img id="imgPreview" src="" alt=""/>
+              <div class="img-preview-actions">
+                <button class="ipa-btn" onclick="replaceImage()" title="Değiştir"><i class="fas fa-sync-alt"></i></button>
+                <button class="ipa-btn" onclick="removeImage()" title="Sil"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+            <!-- Görsel Meta -->
+            <div class="img-meta" id="imgMeta" style="display:none;">
+              <input type="text" id="imgAltText" placeholder="Alt metni — Görsel içeriğini açıklayın (SEO için zorunlu)" oninput="checkImgAlt()"/>
+              <input type="text" id="imgTitle" placeholder="Görsel başlık metni (title)"/>
+              <input type="text" id="imgCaption" placeholder="Altyazı / Kaynak bilgisi (örn: Fotoğraf: Fuar TV)"/>
+              <div style="font-size:11px;color:var(--text-light);padding:4px 0;" id="imgInfo"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GALERİ -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-images"></i> Galeri <span style="font-size:11px;font-weight:400;color:var(--text-light);">(opsiyonel)</span></div>
+          <div class="he-panel-body">
+            <div class="gallery-grid" id="galleryGrid">
+              <div class="gallery-item gallery-add" onclick="document.getElementById('galleryInput').click()">
+                <i class="fas fa-plus"></i>
+              </div>
+            </div>
+            <input type="file" id="galleryInput" accept="image/*" multiple style="display:none" onchange="addGalleryImages(event)"/>
+          </div>
+        </div>
+
+        <!-- KATEGORİ & ETİKET -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-tags"></i> Kategori & Etiketler</div>
+          <div class="he-panel-body">
+            <div class="field-group">
+              <label>Ana Kategori <span>*</span></label>
+              <select id="haberKategori" onchange="updateCanonical()">
+                <option value="">Seçin...</option>
+                <option>Sanayi</option>
+                <option>Teknoloji</option>
+                <option>Tarım & Gıda</option>
+                <option>İnşaat & Yapı</option>
+                <option>Mücevher & Moda</option>
+                <option>Sağlık & Medikal</option>
+                <option>Otomotiv</option>
+                <option>Tekstil</option>
+                <option>Röportaj</option>
+                <option>Dünyadan</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Alt Kategoriler</label>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" style="accent-color:var(--accent);"/> Öne Çıkan</label>
+                <label style="font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" style="accent-color:var(--accent);"/> Son Dakika</label>
+                <label style="font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" style="accent-color:var(--accent);"/> Analiz</label>
+                <label style="font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" style="accent-color:var(--accent);"/> Röportaj</label>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Etiketler <span style="font-weight:400;font-size:11px;color:var(--text-light);">(Enter ile ekle)</span></label>
+              <div class="tag-input-wrap" id="tagWrap" onclick="document.getElementById('tagInput').focus()">
+                <input class="tag-input-real" id="tagInput" placeholder="Etiket ekle..." onkeydown="onTagKeydown(event)"/>
+              </div>
+              <div style="font-size:11px;color:var(--text-light);margin-top:4px;">Öneriler: <span class="tag-suggestion" onclick="addTag('Hannover Messe')" style="cursor:pointer;color:var(--accent)">Hannover Messe</span>, <span onclick="addTag('Türk Firmaları')" style="cursor:pointer;color:var(--accent)">Türk Firmaları</span>, <span onclick="addTag('Fuar 2025')" style="cursor:pointer;color:var(--accent)">Fuar 2025</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAĞLANTILI HABER -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-link"></i> Bağlantılı Haberler</div>
+          <div class="he-panel-body">
+            <input type="text" placeholder="Haber ara..." style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-dark);background:var(--card-bg);outline:none;font-family:inherit;" onfocus="showRelatedSuggestions()"/>
+            <div id="relatedList" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--main-bg);border-radius:8px;font-size:12px;">
+                <i class="fas fa-newspaper" style="color:var(--accent);"></i>
+                <span style="flex:1;">WIN Eurasia 2025 Türk Firmaları...</span>
+                <button style="border:none;background:none;color:var(--danger);cursor:pointer;font-size:13px;"><i class="fas fa-times"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HABER SERİSİ -->
+        <div class="he-panel">
+          <div class="he-panel-header"><i class="fas fa-layer-group"></i> Haber Serisi</div>
+          <div class="he-panel-body">
+            <select style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-dark);background:var(--card-bg);outline:none;font-family:inherit;">
+              <option value="">Seri yok</option>
+              <option>Hannover Messe 2025 Özel</option>
+              <option>Türk Fuarcılık Reformu</option>
+              <option>2025 Fuar Takvimi</option>
+            </select>
+          </div>
+        </div>
+
+      </div><!-- /sağ kolon -->
+    </div><!-- /layout -->
+  </div><!-- /admin-content -->
+
+  <!-- SAVE BAR -->
+  <div class="save-bar">
+    <div class="save-bar-left">
+      <div class="autosave-status as-saved">
+        <div class="as-dot"></div>
+        <span>Otomatik kaydedildi · <span id="autosaveTime">az önce</span></span>
+      </div>
+      <button class="btn-draft" onclick="saveDraft()"><i class="fas fa-save"></i> Taslak Kaydet</button>
+    </div>
+    <div class="save-bar-right">
+      <button class="btn-preview-pub" onclick="previewArticle()"><i class="fas fa-eye"></i> Önizle</button>
+      <button class="btn-publish" onclick="publishArticle()"><i class="fas fa-paper-plane"></i> Yayınla</button>
+    </div>
+  </div>
+
+</div><!-- /admin-main -->
+
+<div class="admin-toast" id="adminToast"></div>
+<script src="haber-ekle.js"></script>
+</body>
+</html>

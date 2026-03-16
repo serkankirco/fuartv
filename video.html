@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Video Röportajlar - Fuar TV</title>
+  <meta name="description" content="Fuar TV'nin fuarcılık sektöründen özel video röportajları, fuar tanıtımları ve firma haberleri."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="inner.css"/>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <span class="date-time" id="datetime"></span>
+        <a href="#" class="top-link"><i class="fas fa-thermometer-half"></i> İstanbul 18°C</a>
+        <a href="#" class="top-link"><i class="fas fa-dollar-sign"></i> USD: 38.24</a>
+      </div>
+      <div class="top-bar-right">
+        <a href="#" class="top-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="top-link"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="btn-small">Üye Girişi</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <div class="header-inner">
+        <button class="burger-btn" id="burgerBtn"><span></span><span></span><span></span></button>
+        <div class="logo">
+          <a href="index.html">
+            <div class="logo-text"><span class="logo-fuar">FUAR</span><span class="logo-tv">TV</span>
+              <div class="logo-signal"><span></span><span></span><span></span></div>
+            </div>
+            <div class="logo-tagline">Fuar Dünyasının Nabzını Tutuyoruz</div>
+          </a>
+        </div>
+        <nav class="main-nav">
+          <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Ana Sayfa</a>
+          <a href="kategori.html" class="nav-item"><i class="fas fa-newspaper"></i> Haberler</a>
+          <a href="video.html" class="nav-item active"><i class="fas fa-video"></i> Video</a>
+          <a href="video.html" class="nav-item"><i class="fas fa-microphone"></i> Röportajlar</a>
+          <a href="fuar-takvimi.html" class="nav-item"><i class="fas fa-calendar-alt"></i> Fuar Takvimi</a>
+          <a href="firmalar.html" class="nav-item"><i class="fas fa-building"></i> Firmalar</a>
+          <a href="kategori.html" class="nav-item"><i class="fas fa-globe"></i> Dünyadan</a>
+        </nav>
+        <button class="search-toggle" id="searchToggle"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-box">
+        <input type="text" placeholder="Video ara..." id="searchInput"/>
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+        <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header"><span>Menü</span><button id="mobileClose"><i class="fas fa-times"></i></button></div>
+    <nav class="mobile-nav">
+      <a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a>
+      <a href="kategori.html"><i class="fas fa-newspaper"></i> Haberler</a>
+      <a href="video.html"><i class="fas fa-video"></i> Video</a>
+      <a href="fuar-takvimi.html"><i class="fas fa-calendar-alt"></i> Fuar Takvimi</a>
+      <a href="firmalar.html"><i class="fas fa-building"></i> Firmalar</a>
+    </nav>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="breaking-news">
+    <div class="container">
+      <div class="ticker-wrap">
+        <div class="ticker-label"><span class="live-dot"></span> SON DAKİKA</div>
+        <div class="ticker-content">
+          <div class="ticker-track" id="tickerTrack">
+            <span>Yeni röportaj: TÜYAP CEO'su ile fuarcılığın geleceği &nbsp;|&nbsp; WIN Eurasia 2025 kapanış özel yayını &nbsp;|&nbsp; Hannover Messe'den canlı bağlantı &nbsp;|&nbsp;</span>
+            <span>Yeni röportaj: TÜYAP CEO'su ile fuarcılığın geleceği &nbsp;|&nbsp; WIN Eurasia 2025 kapanış özel yayını &nbsp;|&nbsp; Hannover Messe'den canlı bağlantı &nbsp;|&nbsp;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero page-hero-video">
+    <div class="container">
+      <div class="page-hero-content">
+        <h1><i class="fas fa-play-circle"></i> Video Röportajlar</h1>
+        <p>Fuarcılık sektörünün önde gelen isimlerinden özel röportajlar, fuar tanıtım videoları ve analiz programları</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- VIDEO FILTER TABS -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">Tümü</button>
+        <button class="filter-tab" data-filter="roportaj">Röportajlar</button>
+        <button class="filter-tab" data-filter="fuar">Fuar Tanıtım</button>
+        <button class="filter-tab" data-filter="analiz">Analiz</button>
+        <button class="filter-tab" data-filter="canli">Canlı Yayın Arşivi</button>
+      </div>
+
+      <!-- FEATURED VIDEO -->
+      <div class="featured-video-block">
+        <div class="featured-video-player">
+          <div class="big-video-thumb placeholder-img pi-dark" style="height:400px;position:relative;border-radius:16px;cursor:pointer;" onclick="playVideo(this)">
+            <div class="big-play-btn"><i class="fas fa-play"></i></div>
+            <div class="video-badge-live">ÖZEL RÖPORTAJ</div>
+            <div class="big-video-info">
+              <span class="video-cat-badge">Röportaj</span>
+              <h2>TÜYAP Yönetim Kurulu Başkanı ile Fuarcılığın Geleceği Üzerine Özel Söyleşi</h2>
+              <div class="video-meta-row">
+                <span><i class="fas fa-clock"></i> 12:34</span>
+                <span><i class="fas fa-eye"></i> 18.420 görüntülenme</span>
+                <span><i class="fas fa-calendar"></i> 10 Mart 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="featured-video-about">
+          <h3>Bu Video Hakkında</h3>
+          <p>TÜYAP Fuar ve Kongre Merkezi Yönetim Kurulu Başkanı ile gerçekleştirdiğimiz bu özel söyleşide Türkiye'nin fuarcılık sektörünün 2025 vizyonunu, dijital dönüşüm sürecini ve uluslararası rekabet koşullarını konuştuk.</p>
+          <div class="video-action-btns">
+            <button class="vab-btn"><i class="fab fa-facebook-f"></i> Paylaş</button>
+            <button class="vab-btn"><i class="fas fa-link"></i> Kopyala</button>
+            <button class="vab-btn vab-primary"><i class="fas fa-thumbs-up"></i> Beğen (342)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO GRID -->
+      <div class="section-header" style="margin-top:40px;">
+        <h2 class="section-title"><i class="fas fa-film"></i> Tüm Videolar</h2>
+        <div class="sort-select">
+          <select onchange="sortVideos(this.value)">
+            <option value="new">En Yeniler</option>
+            <option value="popular">En Çok İzlenenler</option>
+            <option value="long">En Uzunlar</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="video-page-grid" id="videoGrid">
+
+        <div class="vpg-card" data-type="roportaj">
+          <div class="vpg-thumb placeholder-img pi-blue" onclick="playVideo(this)">
+            <div class="vpg-play"><i class="fas fa-play"></i></div>
+            <span class="vpg-dur">08:22</span>
+            <span class="vpg-type">RÖPORTAJ</span>
+          </div>
+          <div class="vpg-info">
+            <h3><a href="#">WIN Eurasia 2025 Kapanış Töreni ve Genel Değerlendirme</a></h3>
+            <div class="vpg-meta">
+              <span><i class="fas fa-eye"></i> 3.240</span>
+              <span><i class="fas fa-calendar"></i> 5 Mart 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vpg-card" data-type="fuar">
+          <div class="vpg-thumb placeholder-img pi-orange" onclick="playVideo(this)">
+            <div class="vpg-play"><i class="fas fa-play"></i></div>
+            <span class="vpg-dur">05:15</span>
+            <span class="vpg-type">FUAR TURU</span>
+          </div>
+          <div class="vpg-info">
+            <h3><a href="#">İstanbul Teknoloji Fuarı Stand Turu - En İyi Tasarımlar 2025</a></h3>
+            <div class="vpg-meta">
+              <span><i class="fas fa-eye"></i> 2.870</span>
+              <span><i class="fas fa-calendar"></i> 3 Mart 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vpg-card" data-type="roportaj">
+          <div class="vpg-thumb placeholder-img pi-green" onclick="playVideo(this)">
+            <div class="vpg-play"><i class="fas fa-play"></i></div>
+            <span class="vpg-dur">09:47</span>
+            <span class="vpg-type">RÖPORTAJ</span>
+          </div>
+          <div class="vpg-info">
+            <h3><a href="#">Hannover Messe'de Türk Firmaları ile Yüz Yüze - Özel Röportaj</a></h3>
+            <div class="vpg-meta">
+              <span><i class="fas fa-eye"></i> 4.120</span>
+              <span><i class="fas fa-calendar"></i> 1 Mart 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vpg-card" data-type="analiz">
+          <div class="vpg-thumb placeholder-img pi-purple" onclick="playVideo(this)">
+            <div class="vpg-play"><i class="fas fa-play"></i></div>
+            <span class="vpg-dur">14:08</span>
+            <span class="vpg-type">ANALİZ</span>
+          </div>
+          <div class="vpg-info">
+            <h3><a href="#">2025'te Türk Fuarcılık Sektörü: Rakamlar ve Projeksiyonlar</a></h3>
+            <div class="vpg-meta">
+              <span><i class="fas fa-eye"></i> 6.840</span>
+              <span><i class="fas fa-calendar"></i> 25 Şubat 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vpg-card" data-type="fuar">
+          <div class="vpg-thumb placeholder-img pi-red" onclick="playVideo(this)">
+            <div class="vpg-play"><i class="fas fa-play"></i></div>
+            <span class="vpg-dur">06:33</span>
+            <span class="vpg-type">FUAR TURU</span>
+          </div>
+          <div class="vpg-info">
+            <h3><a href="#">Gıda Fuarında Öne Çıkan Yenilikçi Ürünler - ANUFOOD Turkey</a></h3>
+            <div class="vpg-meta">
+              <span><i class="fas fa-eye"></i> 1.989</span>
+              <span><i class="fas fa-calendar"></i> 20 Şubat 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vpg-card" data-type="roportaj">
+          <div class="vpg-thumb placeholder-img pi-teal" onclick="playVideo(this)">
+            <div class="vpg-play"><i class="fas fa-play"></i></div>
+            <span class="vpg-dur">11:20</span>
+            <span class="vpg-type">RÖPORTAJ</span>
+          </div>
+          <div class="vpg-info">
+            <h3><a href="#">CNR Expo CEO'su: Dijital Fuarcılık Geleceğin Yolu</a></h3>
+            <div class="vpg-meta">
+              <span><i class="fas fa-eye"></i> 3.560</span>
+              <span><i class="fas fa-calendar"></i> 15 Şubat 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vpg-card" data-type="canli">
+          <div class="vpg-thumb placeholder-img pi-dark" onclick="playVideo(this)">
+            <div class="vpg-play"><i class="fas fa-play"></i></div>
+            <span class="vpg-dur">1:24:10</span>
+            <span class="vpg-type" style="background:#e63946;">CANLI ARŞİV</span>
+          </div>
+          <div class="vpg-info">
+            <h3><a href="#">Turkeybuild 2025 Açılış Töreni - Canlı Yayın Arşivi</a></h3>
+            <div class="vpg-meta">
+              <span><i class="fas fa-eye"></i> 12.340</span>
+              <span><i class="fas fa-calendar"></i> 10 Şubat 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vpg-card" data-type="analiz">
+          <div class="vpg-thumb placeholder-img pi-gold" onclick="playVideo(this)">
+            <div class="vpg-play"><i class="fas fa-play"></i></div>
+            <span class="vpg-dur">18:45</span>
+            <span class="vpg-type">ANALİZ</span>
+          </div>
+          <div class="vpg-info">
+            <h3><a href="#">İstanbul Jewelry Show Pazar Analizi: Mücevher Sektörünün Geleceği</a></h3>
+            <div class="vpg-meta">
+              <span><i class="fas fa-eye"></i> 5.230</span>
+              <span><i class="fas fa-calendar"></i> 5 Şubat 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vpg-card" data-type="fuar">
+          <div class="vpg-thumb placeholder-img pi-blue" onclick="playVideo(this)">
+            <div class="vpg-play"><i class="fas fa-play"></i></div>
+            <span class="vpg-dur">07:55</span>
+            <span class="vpg-type">FUAR TURU</span>
+          </div>
+          <div class="vpg-info">
+            <h3><a href="#">AgroExpo 2025 - Tarım Teknolojileri Standları Turu</a></h3>
+            <div class="vpg-meta">
+              <span><i class="fas fa-eye"></i> 2.140</span>
+              <span><i class="fas fa-calendar"></i> 28 Ocak 2025</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- LOAD MORE -->
+      <div class="load-more-wrap">
+        <button class="btn-load-more" onclick="loadMore()">
+          <i class="fas fa-plus-circle"></i> Daha Fazla Video Yükle
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- VIDEO MODAL -->
+  <div class="video-modal" id="videoModal" onclick="closeModal(event)">
+    <div class="modal-inner">
+      <button class="modal-close" onclick="closeVideoModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-player placeholder-img pi-dark" style="height:400px;">
+        <i class="fas fa-play-circle" style="font-size:5rem;color:var(--accent);"></i>
+        <p style="color:rgba(255,255,255,0.7);margin-top:12px;">Video oynatılıyor...</p>
+      </div>
+      <div class="modal-info">
+        <h3 id="modalTitle">Video Başlığı</h3>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top"><div class="container"><div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="footer-logo"><span class="logo-fuar">FUAR</span><span class="logo-tv">TV</span></div>
+        <p>Türkiye ve dünya fuarcılık sektörünün en güvenilir haber kaynağı.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Kategoriler</h4><ul>
+        <li><a href="kategori.html">Sanayi</a></li><li><a href="kategori.html">Teknoloji</a></li>
+        <li><a href="kategori.html">Tarım</a></li><li><a href="kategori.html">Otomotiv</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Hızlı Bağlantılar</h4><ul>
+        <li><a href="index.html">Ana Sayfa</a></li><li><a href="video.html">Videolar</a></li>
+        <li><a href="fuar-takvimi.html">Fuar Takvimi</a></li><li><a href="firmalar.html">Firmalar</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>İletişim</h4><ul class="contact-list">
+        <li><i class="fas fa-phone"></i> +90 212 555 0000</li>
+        <li><i class="fas fa-envelope"></i> info@fuartv.com.tr</li>
+      </ul></div>
+    </div></div></div>
+    <div class="footer-bottom"><div class="container">
+      <p>© 2025 Fuar TV</p>
+      <div class="footer-links"><a href="#">Gizlilik</a><a href="#">Kullanım Koşulları</a></div>
+    </div></div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+  <script src="script.js"></script>
+  <script src="inner.js"></script>
+</body>
+</html>

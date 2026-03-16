@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>İletişim - Fuar TV</title>
+  <meta name="description" content="Fuar TV iletişim bilgileri, adres, telefon ve mesaj paneli."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="inner.css"/>
+  <style>
+    /* ---- İLETİŞİM SAYFASI ÖZEL ---- */
+    .contact-layout{display:grid;grid-template-columns:1fr 400px;gap:40px;margin-top:20px;align-items:start;}
+    
+    .contact-form-box{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:0 8px 30px rgba(0,0,0,0.04);}
+    .contact-form-box h3{font-size:24px;font-weight:800;color:var(--text-dark);margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+    .contact-form-box h3 i{color:var(--accent);}
+    .contact-form-box p{font-size:14px;color:var(--text-light);margin-bottom:24px;line-height:1.6;}
+    
+    .cf-group{margin-bottom:20px;}
+    .cf-group label{display:block;font-size:13px;font-weight:700;color:var(--text-medium);margin-bottom:8px;}
+    .cf-group input, .cf-group textarea{width:100%;padding:14px;border:2px solid var(--border);border-radius:10px;font-family:'Inter', sans-serif;font-size:14px;color:var(--text-dark);background:var(--main-bg);transition:all .3s;outline:none;}
+    .cf-group input:focus, .cf-group textarea:focus{border-color:var(--accent);background:var(--card-bg);box-shadow:0 0 0 4px rgba(243,108,33,0.1);}
+    
+    .cf-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;transition:all .3s;}
+    .cf-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(243,108,33,0.3);}
+
+    .contact-info-boxes{display:flex;flex-direction:column;gap:20px;}
+    .ci-box{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:24px;display:flex;align-items:flex-start;gap:16px;transition:transform .3s;}
+    .ci-box:hover{transform:translateY(-4px);border-color:var(--accent);}
+    .ci-icon{width:48px;height:48px;background:rgba(243,108,33,0.1);color:var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+    .ci-text h4{font-size:16px;font-weight:800;color:var(--text-dark);margin-bottom:6px;}
+    .ci-text p{font-size:14px;color:var(--text-medium);line-height:1.6;}
+    .ci-text a{color:var(--accent);font-weight:600;}
+
+    .map-box{width:100%;height:300px;border-radius:16px;overflow:hidden;border:1px solid var(--border);margin-top:20px;}
+
+    @media(max-width:900px){.contact-layout{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <div class="top-bar"><div class="container">
+    <div class="top-bar-left"><span class="date-time" id="datetime"></span></div>
+    <div class="top-bar-right">
+      <a href="#" class="top-link"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="top-link"><i class="fab fa-twitter"></i></a>
+      <a href="admin-login.html" class="btn-small">Üye Girişi</a>
+    </div>
+  </div></div>
+
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <div class="header-inner">
+        <button class="burger-btn" id="burgerBtn"><span></span><span></span><span></span></button>
+        <div class="logo"><a href="index.html">
+          <div class="logo-text"><span class="logo-fuar">FUAR</span><span class="logo-tv">TV</span>
+            <div class="logo-signal"><span></span><span></span><span></span></div>
+          </div>
+          <div class="logo-tagline">Fuar Dünyasının Nabzını Tutuyoruz</div>
+        </a></div>
+        <nav class="main-nav">
+          <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Ana Sayfa</a>
+          <a href="kategori.html" class="nav-item"><i class="fas fa-newspaper"></i> Haberler</a>
+          <a href="fuar-takvimi.html" class="nav-item"><i class="fas fa-calendar-alt"></i> Fuar Takvimi</a>
+          <a href="firmalar.html" class="nav-item"><i class="fas fa-building"></i> Firmalar</a>
+        </nav>
+        <button class="search-toggle" id="searchToggle"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero" style="background:var(--main-bg);border-bottom:1px solid var(--border);padding:60px 0 40px 0;">
+    <div class="container">
+      <div class="page-hero-content" style="text-align:center;">
+        <h1 style="font-size:36px;font-weight:900;color:var(--text-dark);margin-bottom:10px;"><i class="fas fa-headset" style="color:var(--accent);margin-right:10px;"></i>İletişime Geçin</h1>
+        <p style="font-size:16px;color:var(--text-light);max-width:600px;margin:0 auto;">Bizimle ilgili sorularınız, reklam talepleriniz veya haber ihbarlarınız için alttaki formu kullanabilir veya iletişim adreslerimizden ulaşabilirsiniz.</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content" style="padding:60px 0;background:#fff;">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- SOL BÖLÜM: FORM -->
+        <div class="contact-form-box">
+          <h3><i class="fas fa-paper-plane"></i> Bize Mesaj Gönderin</h3>
+          <p>Tüm mesajlar 24 saat içerisinde değerlendirilip geri dönüş sağlanmaktadır.</p>
+          <form onsubmit="event.preventDefault(); alert('Mesajınız başarıyla gönderildi! Teşekkür ederiz.'); this.reset();">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              <div class="cf-group">
+                <label>Adınız Soyadınız *</label>
+                <input type="text" placeholder="Örn: Ahmet Yılmaz" required/>
+              </div>
+              <div class="cf-group">
+                <label>E-Posta Adresiniz *</label>
+                <input type="email" placeholder="ornek@mail.com" required/>
+              </div>
+            </div>
+            <div class="cf-group">
+              <label>Konu</label>
+              <input type="text" placeholder="Mesajınızın konusu nedir?" required/>
+            </div>
+            <div class="cf-group">
+              <label>Mesajınız *</label>
+              <textarea rows="6" placeholder="Detaylı mesajınızı buraya yazabilirsiniz..." required></textarea>
+            </div>
+            <button type="submit" class="cf-btn">Mesajı Gönder <i class="fas fa-arrow-right"></i></button>
+          </form>
+        </div>
+
+        <!-- SAĞ BÖLÜM: BİLGİLER -->
+        <div>
+          <div class="contact-info-boxes">
+            <div class="ci-box">
+              <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="ci-text">
+                <h4>Merkez Ofis</h4>
+                <p>Esentepe Mah. Büyükdere Cad.<br>No: 195 Şişli / İstanbul<br>Türkiye</p>
+              </div>
+            </div>
+            <div class="ci-box">
+              <div class="ci-icon"><i class="fas fa-envelope-open-text"></i></div>
+              <div class="ci-text">
+                <h4>E-Posta & Destek</h4>
+                <p>Genel: <a href="mailto:info@fuartv.com.tr">info@fuartv.com.tr</a><br>Haber & İhbar: <a href="mailto:haber@fuartv.com.tr">haber@fuartv.com.tr</a></p>
+              </div>
+            </div>
+            <div class="ci-box">
+              <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="ci-text">
+                <h4>Telefon Numaraları</h4>
+                <p>Müşteri Hizm: <a href="tel:+902125550000">+90 212 555 0000</a><br>Whatsapp: <a href="#">+90 532 555 0000</a></p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="map-box">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.384594226879!2d28.9950781!3d41.0605929!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab65d6bdcda03%3A0xcad0a0586e24db46!2sLevent%2C%20B%C3%BCy%C3%BCkdere%20Cd.%2C%20%C5%9Ei%C5%9Fli%2FBe%C5%9Fikta%C5%9F%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom"><div class="container">
+      <p>© 2025 Fuar TV</p>
+      <div class="footer-links"><a href="kunye.html">Künye</a><a href="iletisim.html">İletişim</a></div>
+    </div></div>
+  </footer>
+
+  <script src="inner.js"></script>
+</body>
+</html>

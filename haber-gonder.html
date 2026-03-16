@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Haber Gönder - Fuar TV</title>
+  <meta name="description" content="Firmanızın veya fuarınızın haberlerini Fuar TV'ye ücretsiz gönderin, binlerce sektör profesyoneline anında ulaşın."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="inner.css"/>
+  <style>
+    /* ---- HABER GÖNDER ÖZEL ---- */
+    .hg-layout{display:grid;grid-template-columns:1fr 350px;gap:40px;align-items:start;}
+
+    .hg-form-box{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,0.03);padding:40px;}
+    .hg-form-box h3{font-size:24px;font-weight:900;color:var(--text-dark);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+    .hg-form-box h3 i{color:var(--accent);}
+    .hg-form-box > p{font-size:14px;color:var(--text-medium);line-height:1.6;margin-bottom:30px;}
+
+    .fg-group{margin-bottom:24px;}
+    .fg-group label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text-dark);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;}
+    .fg-group label i{color:var(--text-light);}
+    
+    .fg-group input[type="text"], .fg-group input[type="url"], .fg-group input[type="email"], .fg-group select, .fg-group textarea{width:100%;padding:14px;border:2px solid var(--border);border-radius:10px;font-family:'Inter', sans-serif;font-size:14px;color:var(--text-dark);background:var(--main-bg);transition:all .3s;outline:none;}
+    .fg-group input:focus, .fg-group select:focus, .fg-group textarea:focus{border-color:var(--accent);background:var(--card-bg);box-shadow:0 0 0 4px rgba(243,108,33,0.1);}
+    
+    .file-upload-box{border:2px dashed var(--border);border-radius:12px;background:var(--main-bg);padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:all .3s;}
+    .file-upload-box:hover{border-color:var(--accent);color:var(--accent);}
+    .file-upload-box i{font-size:36px;color:var(--text-light);margin-bottom:12px;transition:color .3s;}
+    .file-upload-box:hover i{color:var(--accent);}
+    .file-upload-box span{font-size:15px;font-weight:700;color:var(--text-dark);}
+    .file-upload-box small{font-size:12px;color:var(--text-medium);margin-top:6px;}
+
+    .btn-submit{width:100%;padding:18px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;transition:all .3s;display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px;}
+    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(243,108,33,0.3);}
+    
+    .hg-sidebar-box{background:var(--main-bg);border:1px solid var(--border);border-radius:16px;padding:30px;}
+    .hg-sidebar-box h4{font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:20px;border-bottom:2px solid rgba(243,108,33,0.1);padding-bottom:10px;}
+    
+    .rules-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px;}
+    .rules-list li{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--text-medium);line-height:1.6;}
+    .rules-list li i{color:var(--success, #27ae60);font-size:16px;margin-top:3px;}
+
+    .support-box{margin-top:20px;padding:20px;background:var(--card-bg);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;gap:16px;}
+    .support-box i{font-size:28px;color:var(--accent);}
+    .support-box div h5{font-size:14px;font-weight:800;color:var(--text-dark);margin-bottom:4px;}
+    .support-box div p{font-size:12px;color:var(--text-light);}
+    .support-box a{font-weight:700;color:var(--accent);font-size:13px;text-decoration:none;}
+
+    @media(max-width:900px){.hg-layout{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="top-bar"><div class="container">
+    <div class="top-bar-left"><span class="date-time" id="datetime"></span></div>
+    <div class="top-bar-right"><a href="iletisim.html" class="top-link">İletişim</a><a href="uye-girisi.html" class="btn-small" style="margin-left:10px;">Üye Girişi</a></div>
+  </div></div>
+
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <div class="header-inner">
+        <button class="burger-btn" id="burgerBtn"><span></span><span></span><span></span></button>
+        <div class="logo"><a href="index.html">
+          <div class="logo-text"><span class="logo-fuar">FUAR</span><span class="logo-tv">TV</span><div class="logo-signal"><span></span><span></span><span></span></div></div>
+          <div class="logo-tagline">Fuar Dünyasının Nabzını Tutuyoruz</div>
+        </a></div>
+        <nav class="main-nav">
+          <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Ana Sayfa</a>
+          <a href="kategori.html" class="nav-item"><i class="fas fa-newspaper"></i> Haberler</a>
+          <a href="fuar-takvimi.html" class="nav-item"><i class="fas fa-calendar-alt"></i> Takvim</a>
+          <a href="firmalar.html" class="nav-item"><i class="fas fa-building"></i> Firmalar</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero" style="background:var(--main-bg);border-bottom:1px solid var(--border);padding:60px 0 40px 0;">
+    <div class="container">
+      <div class="page-hero-content" style="text-align:center;">
+        <h1 style="font-size:36px;font-weight:900;color:var(--text-dark);margin-bottom:10px;"><i class="fas fa-pen-nib" style="color:var(--accent);margin-right:10px;"></i>Haber Gönder</h1>
+        <p style="font-size:16px;color:var(--text-light);max-width:650px;margin:0 auto;">Firmanızın basın bültenlerini, ürün lansmanlarını veya yaklaşan fuar planlarınızı göndererek on binlerce sektör profesyoneline ücretsiz ulaşın.</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content" style="padding:50px 0;background:#fff;">
+    <div class="container">
+      <div class="hg-layout">
+
+        <!-- SOL BÖLÜM: HABER FORMU -->
+        <div class="hg-form-box">
+          <h3><i class="fas fa-file-signature"></i> Basın Bülteni & Haber Formu</h3>
+          <p>Yayınlanmak üzere göndereceğiniz haberin detaylarını eksiksiz girin. Girdiğiniz bilgiler uzman editör kadromuz tarafından incelenerek onaylanacaktır.</p>
+
+          <form onsubmit="event.preventDefault(); alert('Haberiniz editör onayına gönderilmiştir. Teşekkür ederiz!'); this.reset();">
+            
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              <div class="fg-group">
+                <label><i class="fas fa-building"></i> Gönderici / Firma Adı *</label>
+                <input type="text" placeholder="Firmanızın veya markanızın adı" required/>
+              </div>
+              <div class="fg-group">
+                <label><i class="fas fa-envelope"></i> E-Posta Adresi *</label>
+                <input type="email" placeholder="Size ulaşabileceğimiz mail adresi" required/>
+              </div>
+            </div>
+
+            <div class="fg-group">
+              <label><i class="fas fa-heading"></i> Haber Başlığı (Maks. 100 Karakter) *</label>
+              <input type="text" placeholder="Haberin vurucu, okuyucuyu çeken başlığını yazın" maxlength="100" required/>
+            </div>
+
+            <div class="fg-group">
+              <label><i class="fas fa-tags"></i> Kategori Seçimi *</label>
+              <select required>
+                <option value="" disabled selected>Haberiniz hangi sektöre ait?</option>
+                <option>Sanayi ve Üretim</option>
+                <option>Teknoloji / Bilişim</option>
+                <option>Tarım Endüstrisi</option>
+                <option>İnşaat ve Yapı</option>
+                <option>Otomotiv</option>
+                <option>Sağlık / Medikal</option>
+              </select>
+            </div>
+
+            <div class="fg-group">
+              <label><i class="fas fa-align-left"></i> Haber İçeriği (Basın Bülteni) *</label>
+              <textarea rows="10" placeholder="Haberinizin tam metnini buraya yapıştırabilir veya yazabilirsiniz. Neler oldu, neler tanıtılacak..." required></textarea>
+            </div>
+
+            <div class="fg-group">
+              <label><i class="fas fa-image"></i> Öne Çıkan Görsel (Opsiyonel)</label>
+              <div class="file-upload-box" onclick="document.getElementById('hgFile').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Görsel Yüklemek İçin Tıklayın (Veya Sürükleyin)</span>
+                <small>Önerilen: 1200x675 Px (Formatlar: JPG, PNG | Maks Boyut: 5MB)</small>
+                <input type="file" id="hgFile" accept="image/*" style="display:none;" onchange="this.previousElementSibling.previousElementSibling.innerText = this.files[0].name"/>
+              </div>
+            </div>
+
+            <div class="fg-group">
+              <label><i class="fas fa-link"></i> Kaynak / Video Linki (Opsiyonel)</label>
+              <input type="url" placeholder="Varsa YouTube videosu veya firmanızın kaynak linki"/>
+            </div>
+
+            <div class="fg-group" style="display:flex;align-items:flex-start;gap:10px;margin-top:20px;">
+              <input type="checkbox" required style="margin-top:4px;width:18px;height:18px;accent-color:var(--accent);"/>
+              <span style="font-size:13px;line-height:1.5;color:var(--text-medium);">Gönderdiğim içeriğin <a href="#" style="color:var(--accent);font-weight:600;">Yayın İlkeleri metnini</a> okudum. Orijinal bir basın bülteni olduğunu, telif hakkı ihlali içermediğini kabul ve beyan ederim. *</span>
+            </div>
+
+            <button type="submit" class="btn-submit">Haberi Gönder <i class="fas fa-paper-plane"></i></button>
+          </form>
+
+        </div>
+
+        <!-- SAĞ BÖLÜM: YÖNERGE -->
+        <aside>
+          <div class="hg-sidebar-box">
+            <h4><i class="fas fa-check-double"></i> Onay ve Yayın Kriterleri</h4>
+            <ul class="rules-list">
+              <li><i class="fas fa-check-circle"></i> <strong>Özgün İçerik:</strong> Gönderilen haber veya bülten başka yerlerde birebir yayınlanmamış olmalıdır.</li>
+              <li><i class="fas fa-check-circle"></i> <strong>Sektörel Alaka:</strong> Mutlaka fuar, etkinlik, B2B haber, kongre veya sanayiyi ilgilendiren bir konu olmalıdır.</li>
+              <li><i class="fas fa-check-circle"></i> <strong>SEO Uyumu:</strong> Başlıklar tamamı büyük harfle YAZILMAMALI, dil bilgisi kurallarına uyulmalıdır.</li>
+              <li><i class="fas fa-check-circle"></i> <strong>Görsel Kalitesi:</strong> Yüklenen görseller yüksek çözünürlüklü olup üzerinde aşırı metin (reklam) barındırmamalıdır.</li>
+            </ul>
+
+            <div class="support-box">
+              <i class="fas fa-headset"></i>
+              <div>
+                <h5>Hızlı Destek Lazım mı?</h5>
+                <p>Sorularınız varsa <br><a href="mailto:haber@fuartv.com.tr">haber@fuartv.com.tr</a></p>
+              </div>
+            </div>
+            
+            <div class="support-box" style="margin-top:16px;">
+              <i class="fas fa-crown" style="color:#d4a017;"></i>
+              <div>
+                <h5>Advertorial Yayınlar</h5>
+                <p>Markanıza özel garantili yayın paketi için iletişime geçin.</p>
+                <a href="iletisim.html" style="color:#d4a017;">Fiyat İste</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom"><div class="container">
+      <p>© 2025 Fuar TV. Haber portalı.</p>
+      <div class="footer-links"><a href="kunye.html">Künye</a><a href="iletisim.html">İletişim</a></div>
+    </div></div>
+  </footer>
+
+  <script src="inner.js"></script>
+</body>
+</html>

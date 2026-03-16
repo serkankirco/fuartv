@@ -1,0 +1,631 @@
+/* ============================================
+   FUAR TAKVİMİ ÖZEL STİLLERİ (takvim.css)
+   ============================================ */
+
+/* ---- HERO ---- */
+.tk-hero {
+  position: relative;
+  padding: 50px 0;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+}
+.tk-hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #06163a 0%, #0a2463 40%, #f36c21 100%);
+  z-index: 0;
+}
+.tk-hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.03'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3C/g%3E%3C/svg%3E");
+}
+.tk-hero>.container { position: relative; z-index: 1; width: 100%; }
+.tk-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: center;
+}
+.tk-hero-text { color: #fff; }
+.tk-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(243,108,33,0.25);
+  border: 1px solid rgba(243,108,33,0.4);
+  color: var(--accent);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+.tk-hero-text h1 {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.tk-hero-text h1 span { color: var(--accent); }
+.tk-hero-text p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 28px;
+}
+.tk-hero-stats {
+  display: flex;
+  gap: 28px;
+}
+.ths { text-align: center; }
+.ths-n {
+  display: block;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+.ths-l {
+  display: block;
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* Search Box */
+.tk-search-box {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  padding: 24px;
+}
+.tk-search-box h3 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tk-search-box h3 i { color: var(--accent); }
+.tk-search-box input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 12px;
+  outline: none;
+  transition: var(--transition);
+}
+.tk-search-box input:focus { border-color: var(--accent); background: rgba(255,255,255,0.18); }
+.tk-search-box input::placeholder { color: rgba(255,255,255,0.5); }
+.tk-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tk-filters select {
+  padding: 9px 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+.tk-filters select option { background: var(--primary-dark); color: #fff; }
+.tk-filter-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: var(--transition);
+}
+.tk-filter-btn:hover { background: var(--accent-dark); }
+.tk-reset-btn {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: var(--transition);
+}
+.tk-reset-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* ---- VIEW BAR ---- */
+.tk-view-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 70px;
+  z-index: 90;
+}
+.tk-view-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.tk-view-tabs { display: flex; gap: 4px; }
+.tvt {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-medium);
+  background: var(--bg-light);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tvt.active, .tvt:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.tk-result-count {
+  font-size: 14px;
+  color: var(--text-light);
+}
+.tk-result-count span { color: var(--primary); font-weight: 800; }
+.tk-sort select {
+  padding: 8px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---- LAYOUT ---- */
+.tk-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  padding: 28px 0;
+}
+.tk-sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+/* ---- MONTH SECTION ---- */
+.tk-month-section { margin-bottom: 32px; }
+.tk-month-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+.tml-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(10,36,99,0.15);
+}
+.tk-month-label h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  flex: 1;
+}
+.tml-count {
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---- FUAR CARD ---- */
+.tk-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+  display: flex;
+  transition: var(--transition);
+  position: relative;
+}
+.tk-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.tk-card-featured {
+  border: 2px solid var(--accent);
+  box-shadow: 0 4px 20px rgba(243,108,33,0.15);
+}
+.tkc-featured-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 1;
+}
+
+/* Date Strip */
+.tkc-date-strip {
+  width: 80px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 16px 8px;
+  color: #fff;
+}
+.tkc-strip-red { background: linear-gradient(180deg, #e63946, #c0392b); }
+.tkc-strip-blue { background: linear-gradient(180deg, #0a2463, #1a3a8a); }
+.tkc-strip-green { background: linear-gradient(180deg, #27ae60, #1a8a4a); }
+.tkc-strip-orange { background: linear-gradient(180deg, #f36c21, #d45a10); }
+.tkc-strip-gold { background: linear-gradient(180deg, #b8860b, #d4a017); }
+.tkc-strip-teal { background: linear-gradient(180deg, #0e7490, #06b6d4); }
+.tkc-strip-dark { background: linear-gradient(180deg, #1a1a2e, #333); }
+.tkc-day {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+.tkc-sep {
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.7;
+  line-height: 1;
+}
+.tkc-mon {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+}
+.tkc-dur {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-top: 4px;
+  background: rgba(255,255,255,0.15);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+/* Card Body */
+.tkc-body { flex: 1; padding: 18px 20px; }
+.tkc-top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.tkc-icon {
+  width: 48px; height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: rgba(255,255,255,0.9);
+  flex-shrink: 0;
+}
+.tkc-head { flex: 1; }
+.tkc-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.tkc-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+}
+.badge-upcoming { background: var(--danger); }
+.badge-new { background: var(--success); }
+.badge-popular { background: var(--gold); color: var(--text-dark); }
+.badge-intl { background: var(--primary); }
+.badge-sector { background: var(--accent); }
+.tkc-head h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.35;
+}
+.tkc-details {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+.tkc-details span { display: flex; align-items: center; gap: 4px; }
+.tkc-details i { color: var(--accent); }
+.tkc-desc {
+  font-size: 13px;
+  color: var(--text-medium);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* Turkey Box */
+.tkc-turkey-box {
+  background: rgba(10,36,99,0.05);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-medium);
+  margin-bottom: 10px;
+}
+.tkc-turkey-box i { color: var(--danger); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.tkc-turkey-box strong { color: var(--primary); }
+.tkc-turkey-box a { color: var(--accent); font-weight: 600; }
+
+/* Card Footer */
+.tkc-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.tkc-org { font-size: 11px; color: var(--text-light); display: flex; align-items: center; gap: 5px; }
+.tkc-actions { display: flex; gap: 6px; }
+.tka-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  text-decoration: none;
+}
+.tka-detail { background: var(--primary); color: #fff; }
+.tka-detail:hover { background: var(--accent); }
+.tka-remind { background: var(--bg-light); color: var(--text-medium); border: 1px solid var(--border); }
+.tka-remind:hover { background: var(--warning); color: var(--text-dark); border-color: var(--warning); }
+.tka-remind.reminded { background: var(--success); color: #fff; border-color: var(--success); }
+.tka-ticket { background: var(--danger); color: #fff; }
+.tka-ticket:hover { background: #c0392b; }
+.tka-save { background: var(--bg-light); color: var(--text-light); border: 1px solid var(--border); width: 34px; justify-content: center; padding: 7px; }
+.tka-save.saved { background: var(--warning); color: var(--text-dark); border-color: var(--warning); }
+
+/* Grid View */
+.tk-main.grid-view { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.tk-main.grid-view .tk-month-section { grid-column: 1 / -1; }
+.tk-main.grid-view .tk-card { flex-direction: column; }
+.tk-main.grid-view .tkc-date-strip { width: 100%; flex-direction: row; padding: 12px 16px; gap: 8px; justify-content: flex-start; }
+.tk-main.grid-view .tkc-day { font-size: 18px; }
+
+/* No Results */
+.tk-no-results {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+.tk-no-results i { font-size: 48px; color: var(--border); margin-bottom: 16px; }
+.tk-no-results h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.tk-no-results p { font-size: 14px; color: var(--text-light); margin-bottom: 20px; }
+.tk-no-results button {
+  background: var(--primary); color: #fff;
+  padding: 10px 24px; border-radius: var(--radius); font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: var(--transition);
+}
+.tk-no-results button:hover { background: var(--accent); }
+
+/* ---- MINI CALENDAR ---- */
+.tk-mini-cal .widget-header { background: var(--primary); }
+.mini-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  padding: 12px;
+}
+.mcg-head {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  padding: 4px 2px;
+}
+.mcg-d {
+  text-align: center;
+  font-size: 12px;
+  padding: 6px 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-medium);
+}
+.mcg-d:hover { background: var(--bg-light); }
+.mcg-empty { padding: 6px; }
+.mcg-today {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 4px;
+}
+.mcg-event {
+  background: rgba(243,108,33,0.12);
+  color: var(--accent);
+  font-weight: 600;
+}
+.mcg-event:hover { background: rgba(243,108,33,0.25); }
+.mini-cal-legend {
+  display: flex;
+  gap: 14px;
+  padding: 0 12px 12px;
+  font-size: 11px;
+  color: var(--text-light);
+  align-items: center;
+}
+.mcl-dot {
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.mcl-today { background: var(--primary); }
+.mcl-event { background: rgba(243,108,33,0.4); }
+
+/* ---- CATEGORY LIST ---- */
+.tk-cat-list { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.tkcl-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-light);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+  text-align: left;
+}
+.tkcl-item:hover { background: var(--primary); }
+.tkcl-item:hover .tkcl-name { color: #fff; }
+.tkcl-item:hover .tkcl-count { background: var(--accent); color: #fff; }
+.tkcl-icon {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.tkcl-name { flex: 1; font-size: 13px; font-weight: 600; color: var(--text-medium); }
+.tkcl-count {
+  background: var(--border);
+  color: var(--text-light);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ---- REMINDER BOX ---- */
+.tk-remind-box { padding: 14px; }
+.tk-remind-box p { font-size: 13px; color: var(--text-light); margin-bottom: 10px; }
+.tk-remind-box input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  margin-bottom: 8px;
+  outline: none;
+  transition: var(--transition);
+}
+.tk-remind-box input:focus { border-color: var(--accent); }
+.tk-remind-box button {
+  width: 100%;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  transition: var(--transition);
+}
+.tk-remind-box button:hover { background: var(--accent); }
+
+/* ---- STAT BARS ---- */
+.tk-stat-widget .widget-header { background: var(--primary); }
+.tk-stat-list { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.tksl-item { }
+.tksl-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.tksl-bar span { width: 55px; color: var(--text-medium); font-weight: 600; flex-shrink: 0; }
+.tksl-bar em { margin-left: auto; font-style: normal; font-weight: 700; color: var(--primary); font-size: 11px; }
+.tksl-bar::before {
+  content: '';
+  flex: 1;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 3px;
+  opacity: 0.7;
+  transform-origin: left;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+  .tk-hero-inner { grid-template-columns: 1fr; }
+  .tk-search-box { max-width: 480px; }
+  .tk-layout { grid-template-columns: 1fr 260px; }
+}
+@media (max-width: 768px) {
+  .tk-hero-text h1 { font-size: 30px; }
+  .tk-layout { grid-template-columns: 1fr; }
+  .tk-card { flex-direction: column; }
+  .tkc-date-strip { width: 100%; flex-direction: row; padding: 12px 16px; gap: 10px; justify-content: flex-start; }
+  .tkc-day { font-size: 20px; }
+  .tk-filters { grid-template-columns: 1fr; }
+}

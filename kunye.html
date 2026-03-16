@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Künye - Fuar TV</title>
+  <meta name="description" content="Fuar TV yayıncılık künyesi, imtiyaz sahibi, editörler ve hukuki bildirimler."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="inner.css"/>
+  <style>
+    /* ---- KÜNYE SAYFASI ÖZEL ---- */
+    .kunye-wrap{max-width:900px;margin:40px auto;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,0.03);overflow:hidden;}
+    
+    .kunye-header{text-align:center;padding:40px 20px;background:var(--main-bg);border-bottom:1px solid var(--border);}
+    .kunye-header h1{font-size:32px;font-weight:900;color:var(--text-dark);display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;}
+    .kunye-header h1 i{color:var(--primary);}
+    .kunye-header p{color:var(--text-medium);font-size:15px;max-width:600px;margin:0 auto;}
+
+    .kunye-body{padding:40px;}
+    
+    .kunye-section{margin-bottom:40px;}
+    .kunye-section:last-child{margin-bottom:0;}
+    .kunye-title{font-size:14px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--accent);margin-bottom:16px;border-bottom:2px solid rgba(243,108,33,0.1);padding-bottom:10px;display:flex;align-items:center;gap:8px;}
+    .kunye-title i{font-size:16px;}
+
+    .kunye-list{display:flex;flex-direction:column;gap:12px;}
+    .kl-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--main-bg);border-radius:10px;border:1px solid var(--border);transition:all .2s;}
+    .kl-item:hover{background:#fff;border-color:var(--accent);transform:translateX(5px);}
+    .kl-role{font-size:13px;font-weight:700;color:var(--text-medium);display:flex;align-items:center;gap:8px;}
+    .kl-role i{color:var(--text-light);}
+    .kl-name{font-size:14px;font-weight:800;color:var(--text-dark);}
+
+    .kunye-legal{background:rgba(230,57,70,0.05);border:1px dashed var(--danger);border-radius:12px;padding:24px;margin-top:30px;}
+    .kunye-legal h4{color:var(--danger);font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+    .kunye-legal p{font-size:13px;line-height:1.7;color:var(--text-dark);margin-bottom:10px;}
+
+    @media(max-width:600px){ .kl-item{flex-direction:column;align-items:flex-start;gap:4px;} .kl-role{font-size:12px;} .kl-name{font-size:15px;} }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (Kategoriyle aynı bar) -->
+  <div class="top-bar"><div class="container">
+    <div class="top-bar-left"><span class="date-time" id="datetime"></span></div>
+    <div class="top-bar-right"><a href="iletisim.html" class="top-link">İletişim</a><a href="kunye.html" class="top-link active">Künye</a></div>
+  </div></div>
+
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo"><a href="index.html">
+          <div class="logo-text"><span class="logo-fuar">FUAR</span><span class="logo-tv">TV</span><div class="logo-signal"><span></span><span></span><span></span></div></div>
+          <div class="logo-tagline">Fuar Dünyasının Nabzını Tutuyoruz</div>
+        </a></div>
+        <nav class="main-nav">
+          <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Ana Sayfa</a>
+          <a href="kategori.html" class="nav-item"><i class="fas fa-newspaper"></i> Haberler</a>
+          <a href="fuar-takvimi.html" class="nav-item"><i class="fas fa-calendar-alt"></i> Fuar Takvimi</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" style="background:#fff;padding-top:20px;padding-bottom:60px;">
+    <div class="container">
+      
+      <div class="kunye-wrap">
+        <div class="kunye-header">
+          <h1><i class="fas fa-id-card"></i> KÜNYE (MASTHEAD)</h1>
+          <p>Fuar TV Resmi Yayın İlkeleri ve Kurumsal Yönetim Kadrosu</p>
+        </div>
+
+        <div class="kunye-body">
+          
+          <div class="kunye-section">
+            <h3 class="kunye-title"><i class="fas fa-building"></i> İmtiyaz Sahibi / Publisher</h3>
+            <div class="kunye-list">
+              <div class="kl-item">
+                <div class="kl-role"><i class="fas fa-crown"></i> Yayıncı Şirket</div>
+                <div class="kl-name">Apex Production Media A.Ş.</div>
+              </div>
+              <div class="kl-item">
+                <div class="kl-role"><i class="fas fa-user-tie"></i> İmtiyaz Sahibi</div>
+                <div class="kl-name">Ahmet Yılmaz</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kunye-section">
+            <h3 class="kunye-title"><i class="fas fa-pen-nib"></i> Yazı İşleri Bölümü</h3>
+            <div class="kunye-list">
+              <div class="kl-item">
+                <div class="kl-role"><i class="fas fa-user-edit"></i> Genel Yayın Yönetmeni</div>
+                <div class="kl-name">Mehmet Demir</div>
+              </div>
+              <div class="kl-item">
+                <div class="kl-role"><i class="fas fa-file-alt"></i> Sorumlu Yazı İşleri Müdürü</div>
+                <div class="kl-name">Ayşe Çelik</div>
+              </div>
+              <div class="kl-item">
+                <div class="kl-role"><i class="fas fa-industry"></i> Sanayi & Otomotiv Editörü</div>
+                <div class="kl-name">Orhan Veli</div>
+              </div>
+              <div class="kl-item">
+                <div class="kl-role"><i class="fas fa-laptop-code"></i> Teknoloji Editörü</div>
+                <div class="kl-name">Elif Doğan</div>
+              </div>
+              <div class="kl-item">
+                <div class="kl-role"><i class="fas fa-camera"></i> Görsel & Video Yönetmeni</div>
+                <div class="kl-name">Burak Can</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kunye-section">
+            <h3 class="kunye-title"><i class="fas fa-server"></i> Teknik Altyapı ve Yazılım</h3>
+            <div class="kunye-list">
+              <div class="kl-item">
+                <div class="kl-role"><i class="fas fa-code"></i> Altyapı Sağlayıcı</div>
+                <div class="kl-name">Fuar TV Tech (Özel Yazılım)</div>
+              </div>
+              <div class="kl-item">
+                <div class="kl-role"><i class="fas fa-hdd"></i> Hosting / Veri Merkezi</div>
+                <div class="kl-name">Turkcell Superonline Veri Merkezi / TR</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kunye-section">
+            <div class="kunye-legal">
+              <h4><i class="fas fa-balance-scale"></i> Yasal Bildirim / Legal Disclaimer</h4>
+              <p>Fuar TV (fuartv.com.tr), 5651 sayılı yasa gereğince "İçerik Sağlayıcı" sıfatıyla yayın yapmaktadır. Sitede yer alan haber, röportaj, video ve fotoğrafların her hakkı Apex Production Media A.Ş.'ye aittir.</p>
+              <p>Kaynak gösterilerek dahi olsa sitenin özel haberleri aktif link verilmeden kopyalanamaz, başka bir mecrada izinsiz yayınlanamaz. Yazar ve çizerlerin görüşleri kendilerini bağlamaktadır.</p>
+              <p><strong>Gizlilik:</strong> Sitemiz, basın meslek ilkelerine uymaya söz vermiştir. Ziyaretçi bilgileri (çerezler dahil) 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında titizlikle korunmaktadır.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom"><div class="container">
+      <p>© 2025 Fuar TV</p>
+      <div class="footer-links"><a href="kunye.html">Künye</a><a href="iletisim.html">İletişim</a></div>
+    </div></div>
+  </footer>
+
+  <script src="inner.js"></script>
+</body>
+</html>

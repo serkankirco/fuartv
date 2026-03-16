@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Üye Girişi / Kayıt Ol - Fuar TV</title>
+  <meta name="description" content="Fuar TV'ye giriş yapın veya kayıt olarak kendi haberlerinizi göndermeye başlayın."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="inner.css"/>
+  <style>
+    /* ---- ÜYE GİRİŞİ ÖZEL ---- */
+    body { background-color: var(--main-bg); display: flex; flex-direction: column; min-height: 100vh; }
+    
+    .auth-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+    .auth-box { background: var(--card-bg); width: 100%; max-width: 900px; min-height: 550px; border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.08); display: flex; overflow: hidden; border: 1px solid var(--border); }
+    
+    /* Sol Görsel - Sadece masaüstünde */
+    .auth-left { flex: 1; background: linear-gradient(135deg, rgba(10,36,99,0.95), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=1000&auto=format&fit=crop'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; padding: 40px; color: #fff; position: relative; }
+    .auth-left-logo { display:flex; align-items:center; gap:8px; font-size:28px; font-weight:900; }
+    .auth-left-logo span.logo-fuar { color: #fff; }
+    .auth-left-logo span.logo-tv { color: var(--accent); }
+    .auth-left-content h2 { font-size: 32px; font-weight: 800; margin-bottom: 16px; line-height: 1.2; }
+    .auth-left-content p { font-size: 15px; opacity: 0.8; line-height: 1.6; max-width: 300px; }
+    
+    /* Sağ Form */
+    .auth-right { width: 450px; padding: 50px 40px; background: var(--card-bg); display: flex; flex-direction: column; justify-content: center; position: relative; }
+    
+    /* Tabs */
+    .auth-tabs { display: flex; gap: 20px; border-bottom: 2px solid var(--border); margin-bottom: 30px; }
+    .auth-tab { font-size: 16px; font-weight: 800; color: var(--text-light); cursor: pointer; padding-bottom: 12px; position: relative; transition: all .3s; }
+    .auth-tab.active { color: var(--text-dark); }
+    .auth-tab.active::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: var(--accent); }
+
+    .auth-form { display: none; animation: fadeIn .4s ease; }
+    .auth-form.active { display: block; }
+    
+    .af-group { margin-bottom: 20px; }
+    .af-group label { display: block; font-size: 13px; font-weight: 700; color: var(--text-medium); margin-bottom: 8px; }
+    .af-input-wrap { position: relative; }
+    .af-input-wrap i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: 14px; }
+    .af-input-wrap input { width: 100%; padding: 14px 14px 14px 42px; border: 2px solid var(--border); border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-dark); background: var(--main-bg); outline: none; transition: all .3s; }
+    .af-input-wrap input:focus { border-color: var(--accent); background: var(--card-bg); box-shadow: 0 0 0 4px rgba(243,108,33,0.1); }
+    .af-input-wrap .eye-btn { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); left: auto; color: var(--text-light); cursor: pointer; font-size: 14px; }
+    
+    .af-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 13px; }
+    .af-options label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-dark); font-weight: 500; }
+    .af-options input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .af-options a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    
+    .af-btn { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; transition: all .3s; display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 24px; }
+    .af-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(243,108,33,0.3); }
+
+    .af-divider { display: flex; align-items: center; text-align: center; margin-bottom: 24px; color: var(--text-light); font-size: 13px; font-weight: 600; }
+    .af-divider::before, .af-divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border); }
+    .af-divider:not(:empty)::before { margin-right: 15px; }
+    .af-divider:not(:empty)::after { margin-left: 15px; }
+    
+    .social-auth { display: flex; gap: 12px; }
+    .sa-btn { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px; border: 2px solid var(--border); border-radius: 10px; font-size: 14px; font-weight: 700; color: var(--text-dark); background: var(--card-bg); cursor: pointer; transition: all .2s; }
+    .sa-btn:hover { background: var(--main-bg); border-color: #d1d5db; }
+    .sa-btn.google i { color: #DB4437; }
+    .sa-btn.linkedin i { color: #0077b5; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media(max-width: 900px) {
+      .auth-left { display: none; }
+      .auth-right { width: 100%; padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (Kategoriyle aynı bar) -->
+  <div class="top-bar"><div class="container">
+    <div class="top-bar-left"><span class="date-time" id="datetime"></span></div>
+    <div class="top-bar-right"><a href="iletisim.html" class="top-link">İletişim</a><a href="haber-gonder.html" class="btn-small" style="margin-left:10px;">Haber Gönder</a></div>
+  </div></div>
+
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo"><a href="index.html">
+          <div class="logo-text"><span class="logo-fuar">FUAR</span><span class="logo-tv">TV</span><div class="logo-signal"><span></span><span></span><span></span></div></div>
+        </a></div>
+        <nav class="main-nav">
+          <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Ana Sayfa</a>
+          <a href="fuar-takvimi.html" class="nav-item"><i class="fas fa-calendar-alt"></i> Fuar Takvimi</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="auth-container">
+    <div class="auth-box">
+      <!-- SOL GÖRSEL -->
+      <div class="auth-left">
+        <a href="index.html" class="auth-left-logo" style="text-decoration:none;"><span class="logo-fuar">FUAR</span><span class="logo-tv">TV</span></a>
+        <div class="auth-left-content">
+          <h2>Sektörün Liderleriyle<br>Aynı Platformda Olun</h2>
+          <p>Fuar TV üyesi olun, kendi sektörünüzdeki fuar etkinliklerine özel içerikler gönderin ve gündemi belirleyin.</p>
+        </div>
+      </div>
+
+      <!-- SAĞ FORM -->
+      <div class="auth-right">
+        
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchTab('login')">Giriş Yap</div>
+          <div class="auth-tab" onclick="switchTab('register')">Kayıt Ol</div>
+        </div>
+
+        <!-- GİRİŞ FORMU -->
+        <form class="auth-form active" id="loginForm" onsubmit="event.preventDefault(); window.location.href='admin.html';">
+          <div class="af-group">
+            <label>E-Posta Adresi veya Kullanıcı Adı</label>
+            <div class="af-input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="text" placeholder="ornek@mail.com" required/>
+            </div>
+          </div>
+          <div class="af-group">
+            <label>Şifre</label>
+            <div class="af-input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" placeholder="••••••••" required/>
+              <i class="fas fa-eye eye-btn" onclick="togglePassword(this)"></i>
+            </div>
+          </div>
+          
+          <div class="af-options">
+            <label><input type="checkbox" checked/> Beni Hatırla</label>
+            <a href="#">Şifremi Unuttum</a>
+          </div>
+
+          <button type="submit" class="af-btn">Oturum Aç</button>
+
+          <div class="af-divider">Sosyal hesapla giriş yap</div>
+          
+          <div class="social-auth">
+            <button type="button" class="sa-btn google"><i class="fab fa-google"></i> Google</button>
+            <button type="button" class="sa-btn linkedin"><i class="fab fa-linkedin-in"></i> LinkedIn</button>
+          </div>
+        </form>
+
+        <!-- KAYIT FORMU -->
+        <form class="auth-form" id="registerForm" onsubmit="event.preventDefault(); alert('Kayıt başarılı! Lütfen giriş yapınız.'); switchTab('login');">
+          <div class="af-group">
+            <label>Adınız Soyadınız</label>
+            <div class="af-input-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" placeholder="Adınız Soyadınız" required/>
+            </div>
+          </div>
+          <div class="af-group">
+            <label>E-Posta Adresi</label>
+            <div class="af-input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" placeholder="ornek@mail.com" required/>
+            </div>
+          </div>
+          <div class="af-group">
+            <label>Şifre Oluşturun</label>
+            <div class="af-input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" placeholder="En az 8 karakter" required/>
+              <i class="fas fa-eye eye-btn" onclick="togglePassword(this)"></i>
+            </div>
+          </div>
+          
+          <div class="af-options" style="margin-bottom: 20px;">
+            <label style="font-size:12px; font-weight:400; color:var(--text-light); align-items:flex-start;">
+              <input type="checkbox" required style="margin-top:2px;"/> 
+              <span style="line-height:1.4;">Kullanım Koşullarını ve KVKK metnini okudum, onaylıyorum.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="af-btn">Hesap Oluştur <i class="fas fa-user-plus"></i></button>
+
+          <div class="af-divider">Veya şununla kayıt ol</div>
+          
+          <div class="social-auth">
+            <button type="button" class="sa-btn google"><i class="fab fa-google"></i> Google</button>
+            <button type="button" class="sa-btn linkedin"><i class="fab fa-linkedin-in"></i> LinkedIn</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="border-top:none; text-align:center; padding-bottom: 30px;">
+      <div class="container">
+        <p>© 2025 Fuar TV. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="inner.js"></script>
+  <script>
+    // Tab Değiştirici
+    window.switchTab = function(tab) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+      
+      if(tab === 'login') {
+        document.querySelectorAll('.auth-tab')[0].classList.add('active');
+        document.getElementById('loginForm').classList.add('active');
+      } else {
+        document.querySelectorAll('.auth-tab')[1].classList.add('active');
+        document.getElementById('registerForm').classList.add('active');
+      }
+    };
+
+    // Şifre Göster/Gizle
+    window.togglePassword = function(btn) {
+      const input = btn.previousElementSibling;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        btn.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    };
+  </script>
+</body>
+</html>

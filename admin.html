@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — Fuar TV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon"><i class="fas fa-tv"></i></div>
+    <div>
+      <div class="sb-logo-text">FUAR<span>TV</span></div>
+      <div class="sb-logo-sub">Admin Panel</div>
+    </div>
+    <button class="sb-collapse" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+  </div>
+
+  <div class="sb-user">
+    <div class="sb-avatar">A</div>
+    <div class="sb-user-info">
+      <strong>Admin User</strong>
+      <span>Süper Yönetici</span>
+    </div>
+    <div class="sb-user-status"></div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-nav-label">ANA MENÜ</div>
+    <a href="#" class="sb-link active" data-page="dashboard">
+      <i class="fas fa-tachometer-alt"></i><span>Dashboard</span>
+    </a>
+    <a href="#" class="sb-link" data-page="haberler">
+      <i class="fas fa-newspaper"></i><span>Haberler</span>
+      <span class="sb-badge">12</span>
+    </a>
+    <a href="#" class="sb-link" data-page="videolar">
+      <i class="fas fa-video"></i><span>Videolar</span>
+    </a>
+    <a href="#" class="sb-link" data-page="fuarlar">
+      <i class="fas fa-calendar-alt"></i><span>Fuarlar</span>
+    </a>
+    <a href="#" class="sb-link" data-page="firmalar">
+      <i class="fas fa-building"></i><span>Firmalar</span>
+    </a>
+
+    <div class="sb-nav-label">YÖNETİM</div>
+    <a href="#" class="sb-link" data-page="kullanicilar">
+      <i class="fas fa-users"></i><span>Kullanıcılar</span>
+    </a>
+    <a href="#" class="sb-link" data-page="yorumlar">
+      <i class="fas fa-comments"></i><span>Yorumlar</span>
+      <span class="sb-badge sb-badge-red">5</span>
+    </a>
+    <a href="#" class="sb-link" data-page="medya">
+      <i class="fas fa-images"></i><span>Medya Kütüphanesi</span>
+    </a>
+    <a href="#" class="sb-link" data-page="reklamlar">
+      <i class="fas fa-ad"></i><span>Reklamlar</span>
+    </a>
+
+    <div class="sb-nav-label">SİSTEM</div>
+    <a href="#" class="sb-link" data-page="ayarlar">
+      <i class="fas fa-cog"></i><span>Ayarlar</span>
+    </a>
+    <a href="#" class="sb-link" data-page="analitik">
+      <i class="fas fa-chart-line"></i><span>Analitik</span>
+    </a>
+    <a href="index.html" class="sb-link sb-link-site" target="_blank">
+      <i class="fas fa-external-link-alt"></i><span>Siteyi Görüntüle</span>
+    </a>
+  </nav>
+
+  <div class="sb-footer">
+    <a href="admin-login.html" class="sb-logout"><i class="fas fa-sign-out-alt"></i><span>Çıkış Yap</span></a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="admin-main" id="adminMain">
+
+  <!-- TOP BAR -->
+  <header class="admin-topbar">
+    <div class="atb-left">
+      <button class="atb-menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+      <div class="atb-breadcrumb">
+        <span id="pageTitle">Dashboard</span>
+      </div>
+    </div>
+    <div class="atb-right">
+      <div class="atb-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Haber, fuar, firma ara..."/>
+      </div>
+      <button class="atb-btn" id="themeToggle" onclick="toggleTheme()" title="Tema Değiştir">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="atb-btn notif-btn" onclick="toggleNotif()">
+        <i class="fas fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <div class="notif-dropdown" id="notifDropdown">
+        <div class="nd-header"><strong>Bildirimler</strong><span class="nd-clear" onclick="clearNotif()">Tümünü Temizle</span></div>
+        <div class="nd-item nd-unread"><i class="fas fa-comment" style="color:#f36c21"></i><div><strong>Yeni yorum</strong><p>Hannover Messe haberi için 3 yeni yorum</p><span>5 dk önce</span></div></div>
+        <div class="nd-item nd-unread"><i class="fas fa-user-plus" style="color:#27ae60"></i><div><strong>Yeni üye</strong><p>ahmet@email.com kayıt oldu</p><span>12 dk önce</span></div></div>
+        <div class="nd-item"><i class="fas fa-flag" style="color:#e63946"></i><div><strong>İçerik şikayet</strong><p>Bir yorum şikayet edildi</p><span>1 saat önce</span></div></div>
+        <div class="nd-item"><i class="fas fa-calendar" style="color:#0a2463"></i><div><strong>Fuar yaklaşıyor</strong><p>İstanbul Moda Fuarı 2 gün sonra</p><span>2 saat önce</span></div></div>
+      </div>
+      <div class="atb-avatar" onclick="toggleUserMenu()">
+        <div class="atb-av-img">A</div>
+        <div>
+          <div class="atb-av-name">Admin User</div>
+          <div class="atb-av-role">Süper Yönetici</div>
+        </div>
+        <i class="fas fa-chevron-down" style="font-size:11px;color:#999;"></i>
+      </div>
+      <div class="user-menu" id="userMenu">
+        <a href="#"><i class="fas fa-user"></i> Profilim</a>
+        <a href="#"><i class="fas fa-cog"></i> Hesap Ayarları</a>
+        <div class="um-divider"></div>
+        <a href="admin-login.html" class="um-logout"><i class="fas fa-sign-out-alt"></i> Çıkış</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <div class="admin-content" id="adminContent">
+
+    <!-- ============ DASHBOARD ============ -->
+    <div class="page active" id="page-dashboard">
+
+      <!-- İstatistik Kartları -->
+      <div class="stats-row">
+        <div class="stat-card stat-blue">
+          <div class="stc-icon"><i class="fas fa-newspaper"></i></div>
+          <div class="stc-info">
+            <div class="stc-num" data-target="247">0</div>
+            <div class="stc-label">Toplam Haber</div>
+          </div>
+          <div class="stc-trend stc-up"><i class="fas fa-arrow-up"></i> +12%</div>
+          <div class="stc-sparkline" data-vals="10,15,12,20,18,25,22,30"></div>
+        </div>
+        <div class="stat-card stat-orange">
+          <div class="stc-icon"><i class="fas fa-video"></i></div>
+          <div class="stc-info">
+            <div class="stc-num" data-target="84">0</div>
+            <div class="stc-label">Toplam Video</div>
+          </div>
+          <div class="stc-trend stc-up"><i class="fas fa-arrow-up"></i> +8%</div>
+          <div class="stc-sparkline" data-vals="5,8,6,10,9,14,12,16"></div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stc-icon"><i class="fas fa-eye"></i></div>
+          <div class="stc-info">
+            <div class="stc-num" data-target="128439">0</div>
+            <div class="stc-label">Bu Ay Ziyaretçi</div>
+          </div>
+          <div class="stc-trend stc-up"><i class="fas fa-arrow-up"></i> +23%</div>
+          <div class="stc-sparkline" data-vals="60,80,75,95,88,110,108,128"></div>
+        </div>
+        <div class="stat-card stat-purple">
+          <div class="stc-icon"><i class="fas fa-building"></i></div>
+          <div class="stc-info">
+            <div class="stc-num" data-target="312">0</div>
+            <div class="stc-label">Kayıtlı Firma</div>
+          </div>
+          <div class="stc-trend stc-up"><i class="fas fa-arrow-up"></i> +5%</div>
+          <div class="stc-sparkline" data-vals="280,285,290,295,298,305,310,312"></div>
+        </div>
+        <div class="stat-card stat-red">
+          <div class="stc-icon"><i class="fas fa-users"></i></div>
+          <div class="stc-info">
+            <div class="stc-num" data-target="4821">0</div>
+            <div class="stc-label">Toplam Üye</div>
+          </div>
+          <div class="stc-trend stc-up"><i class="fas fa-arrow-up"></i> +17%</div>
+          <div class="stc-sparkline" data-vals="4000,4100,4250,4400,4500,4600,4720,4821"></div>
+        </div>
+        <div class="stat-card stat-teal">
+          <div class="stc-icon"><i class="fas fa-comments"></i></div>
+          <div class="stc-info">
+            <div class="stc-num" data-target="1893">0</div>
+            <div class="stc-label">Yorum</div>
+          </div>
+          <div class="stc-trend stc-down"><i class="fas fa-arrow-down"></i> -2%</div>
+          <div class="stc-sparkline" data-vals="200,180,210,190,200,185,195,193"></div>
+        </div>
+      </div>
+
+      <!-- Chart + Yakın Haberler -->
+      <div class="dash-grid">
+        <div class="dash-card dash-chart-card">
+          <div class="dc-header">
+            <h3><i class="fas fa-chart-area"></i> Trafik Grafiği</h3>
+            <div class="dc-tabs">
+              <button class="dct active" onclick="setChartPeriod(this,'7')">7 Gün</button>
+              <button class="dct" onclick="setChartPeriod(this,'30')">30 Gün</button>
+              <button class="dct" onclick="setChartPeriod(this,'90')">3 Ay</button>
+            </div>
+          </div>
+          <div class="chart-area">
+            <canvas id="trafficChart" width="100%" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dc-header">
+            <h3><i class="fas fa-chart-pie"></i> Trafik Kaynakları</h3>
+          </div>
+          <canvas id="sourceChart" width="100%" height="220"></canvas>
+          <div class="source-legend" id="sourceLegend"></div>
+        </div>
+      </div>
+
+      <!-- Son Haberler + Hızlı Eylemler -->
+      <div class="dash-grid-2">
+
+        <div class="dash-card">
+          <div class="dc-header">
+            <h3><i class="fas fa-bolt"></i> Son Eklenen Haberler</h3>
+            <button class="dc-btn" onclick="switchPage('haberler')">Tümü <i class="fas fa-arrow-right"></i></button>
+          </div>
+          <div class="recent-list">
+            <div class="rl-item">
+              <div class="rl-icon pi-orange"><i class="fas fa-industry"></i></div>
+              <div class="rl-info">
+                <strong><a href="#">Hannover Messe 2025'te Türk Firmaları 48 Ülkeden Alıcıyla Buluştu</a></strong>
+                <span><i class="fas fa-clock"></i> 2 saat önce · <i class="fas fa-eye"></i> 4.821 · Ahmet Yılmaz</span>
+              </div>
+              <div class="rl-status st-published">Yayında</div>
+              <div class="rl-actions">
+                <button title="Düzenle"><i class="fas fa-pen"></i></button>
+                <button title="Sil" class="btn-danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="rl-item">
+              <div class="rl-icon pi-blue"><i class="fas fa-laptop"></i></div>
+              <div class="rl-info">
+                <strong><a href="#">CES 2025'ten Öne Çıkan Ürünler ve Türk Teknoloji Firmaları</a></strong>
+                <span><i class="fas fa-clock"></i> 4 saat önce · <i class="fas fa-eye"></i> 2.340 · Zeynep Koç</span>
+              </div>
+              <div class="rl-status st-published">Yayında</div>
+              <div class="rl-actions">
+                <button title="Düzenle"><i class="fas fa-pen"></i></button>
+                <button title="Sil" class="btn-danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="rl-item">
+              <div class="rl-icon pi-green"><i class="fas fa-seedling"></i></div>
+              <div class="rl-info">
+                <strong><a href="#">AgroExpo 2025'te Sürdürülebilir Tarım Teknolojileri Öne Çıktı</a></strong>
+                <span><i class="fas fa-clock"></i> 6 saat önce · <i class="fas fa-eye"></i> 1.872 · Mehmet Demir</span>
+              </div>
+              <div class="rl-status st-draft">Taslak</div>
+              <div class="rl-actions">
+                <button title="Düzenle"><i class="fas fa-pen"></i></button>
+                <button title="Sil" class="btn-danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="rl-item">
+              <div class="rl-icon pi-gold"><i class="fas fa-gem"></i></div>
+              <div class="rl-info">
+                <strong><a href="#">İstanbul Jewelry Show 2025'te 30.000 Ziyaretçi Bekleniyor</a></strong>
+                <span><i class="fas fa-clock"></i> 8 saat önce · <i class="fas fa-eye"></i> 3.156 · Fatma Arslan</span>
+              </div>
+              <div class="rl-status st-published">Yayında</div>
+              <div class="rl-actions">
+                <button title="Düzenle"><i class="fas fa-pen"></i></button>
+                <button title="Sil" class="btn-danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="rl-item">
+              <div class="rl-icon pi-red"><i class="fas fa-hard-hat"></i></div>
+              <div class="rl-info">
+                <strong><a href="#">Turkeybuild 2025: İnşaat Sektörü Yenilikleri</a></strong>
+                <span><i class="fas fa-clock"></i> 10 saat önce · <i class="fas fa-eye"></i> 2.009 · Ali Kurt</span>
+              </div>
+              <div class="rl-status st-review">İncelemede</div>
+              <div class="rl-actions">
+                <button title="Düzenle"><i class="fas fa-pen"></i></button>
+                <button title="Sil" class="btn-danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- Hızlı Eylemler -->
+          <div class="dash-card" style="margin-bottom:20px;">
+            <div class="dc-header"><h3><i class="fas fa-plus-circle"></i> Hızlı Eylemler</h3></div>
+            <div class="quick-actions-grid">
+              <button class="qa-btn" onclick="switchPage('haberler'); openModal('haberModal')">
+                <i class="fas fa-newspaper"></i> Haber Ekle
+              </button>
+              <button class="qa-btn" onclick="switchPage('videolar')">
+                <i class="fas fa-video"></i> Video Ekle
+              </button>
+              <button class="qa-btn" onclick="switchPage('fuarlar')">
+                <i class="fas fa-calendar-plus"></i> Fuar Ekle
+              </button>
+              <button class="qa-btn" onclick="switchPage('firmalar')">
+                <i class="fas fa-building"></i> Firma Ekle
+              </button>
+              <button class="qa-btn" onclick="switchPage('kullanicilar')">
+                <i class="fas fa-user-plus"></i> Kullanıcı Ekle
+              </button>
+              <button class="qa-btn" onclick="switchPage('reklamlar')">
+                <i class="fas fa-ad"></i> Reklam Ekle
+              </button>
+            </div>
+          </div>
+
+          <!-- Yaklaşan Fuarlar -->
+          <div class="dash-card">
+            <div class="dc-header">
+              <h3><i class="fas fa-calendar-check"></i> Yaklaşan Fuarlar</h3>
+              <button class="dc-btn" onclick="switchPage('fuarlar')">Tümü <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="upcoming-list">
+              <div class="ul-item">
+                <div class="ul-date" style="background:linear-gradient(135deg,#e63946,#c0392b)">
+                  <span>14</span><span>MAR</span>
+                </div>
+                <div class="ul-info">
+                  <strong>İstanbul Moda Fuarı 2025</strong>
+                  <span><i class="fas fa-map-marker-alt"></i> CNR Expo · 4 gün</span>
+                </div>
+                <span class="ul-days urgent">2 GÜN</span>
+              </div>
+              <div class="ul-item">
+                <div class="ul-date" style="background:linear-gradient(135deg,#0a2463,#1a3a8a)">
+                  <span>22</span><span>MAR</span>
+                </div>
+                <div class="ul-info">
+                  <strong>Turkeybuild 2025</strong>
+                  <span><i class="fas fa-map-marker-alt"></i> TÜYAP · 4 gün</span>
+                </div>
+                <span class="ul-days">8 GÜN</span>
+              </div>
+              <div class="ul-item">
+                <div class="ul-date" style="background:linear-gradient(135deg,#27ae60,#1a8a4a)">
+                  <span>5</span><span>NİS</span>
+                </div>
+                <div class="ul-info">
+                  <strong>AgrıFood Konya 2025</strong>
+                  <span><i class="fas fa-map-marker-alt"></i> Konya · 4 gün</span>
+                </div>
+                <span class="ul-days">22 GÜN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Son Yorumlar -->
+      <div class="dash-card mt-20">
+        <div class="dc-header">
+          <h3><i class="fas fa-comments"></i> Bekleyen Yorumlar</h3>
+          <button class="dc-btn" onclick="switchPage('yorumlar')">Tümü <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="comment-mod-list">
+          <div class="cml-item">
+            <div class="cml-avatar" style="background:#f36c21">M</div>
+            <div class="cml-body">
+              <div class="cml-meta"><strong>Mehmet Yıldız</strong> <span>· Hannover Messe haberi · 10 dk önce</span></div>
+              <p>Çok faydalı bir haber, teşekkürler. Türk firmaları gerçekten bu fuarda büyük başarı elde etti...</p>
+            </div>
+            <div class="cml-actions">
+              <button class="cml-btn approve" onclick="approveComment(this)"><i class="fas fa-check"></i> Onayla</button>
+              <button class="cml-btn reject" onclick="rejectComment(this)"><i class="fas fa-times"></i> Reddet</button>
+              <button class="cml-btn spam"><i class="fas fa-ban"></i> Spam</button>
+            </div>
+          </div>
+          <div class="cml-item">
+            <div class="cml-avatar" style="background:#27ae60">A</div>
+            <div class="cml-body">
+              <div class="cml-meta"><strong>Ayşe Kaya</strong> <span>· Teknoloji Fuarı haberi · 25 dk önce</span></div>
+              <p>Bu fuara katılmak istiyorum, bilet almak için ne yapmalıyım?</p>
+            </div>
+            <div class="cml-actions">
+              <button class="cml-btn approve" onclick="approveComment(this)"><i class="fas fa-check"></i> Onayla</button>
+              <button class="cml-btn reject" onclick="rejectComment(this)"><i class="fas fa-times"></i> Reddet</button>
+              <button class="cml-btn spam"><i class="fas fa-ban"></i> Spam</button>
+            </div>
+          </div>
+          <div class="cml-item">
+            <div class="cml-avatar" style="background:#e63946">H</div>
+            <div class="cml-body">
+              <div class="cml-meta"><strong>Hasan Öztürk</strong> <span>· Fuar takvimi · 1 saat önce</span></div>
+              <p>2025 fuar takvimi çok kapsamlı hazırlanmış, her sektörden fuar var.</p>
+            </div>
+            <div class="cml-actions">
+              <button class="cml-btn approve" onclick="approveComment(this)"><i class="fas fa-check"></i> Onayla</button>
+              <button class="cml-btn reject" onclick="rejectComment(this)"><i class="fas fa-times"></i> Reddet</button>
+              <button class="cml-btn spam"><i class="fas fa-ban"></i> Spam</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /dashboard -->
+
+    <!-- ============ HABERLER ============ -->
+    <div class="page" id="page-haberler">
+      <div class="page-toolbar">
+        <div class="pt-left">
+          <input type="text" class="pt-search" placeholder="Haber ara..." id="haberSearch" onkeyup="filterTable('haberTable','haberSearch')"/>
+          <select class="pt-sel" onchange="filterTableByCol('haberTable',2,this.value)">
+            <option value="">Tüm Kategoriler</option>
+            <option>Sanayi</option><option>Teknoloji</option><option>Tarım</option>
+            <option>İnşaat</option><option>Mücevher</option><option>Sağlık</option>
+          </select>
+          <select class="pt-sel" onchange="filterTableByCol('haberTable',4,this.value)">
+            <option value="">Tüm Durumlar</option>
+            <option>Yayında</option><option>Taslak</option><option>İncelemede</option>
+          </select>
+        </div>
+        <div class="pt-right">
+          <button class="pt-btn" onclick="openModal('haberModal')"><i class="fas fa-plus"></i> Yeni Haber</button>
+          <button class="pt-btn pt-btn-outline"><i class="fas fa-download"></i> Dışa Aktar</button>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="haberTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" onchange="selectAll(this,'haberTable')"/></th>
+              <th onclick="sortTable('haberTable',1)">Başlık <i class="fas fa-sort"></i></th>
+              <th onclick="sortTable('haberTable',2)">Kategori <i class="fas fa-sort"></i></th>
+              <th onclick="sortTable('haberTable',3)">Yazar <i class="fas fa-sort"></i></th>
+              <th onclick="sortTable('haberTable',4)">Durum <i class="fas fa-sort"></i></th>
+              <th onclick="sortTable('haberTable',5)">Görüntülenme <i class="fas fa-sort"></i></th>
+              <th onclick="sortTable('haberTable',6)">Tarih <i class="fas fa-sort"></i></th>
+              <th>İşlemler</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a href="#" class="tbl-link">Hannover Messe 2025'te Türk Firmaları</a></td>
+              <td><span class="tbl-cat cat-sanayi">Sanayi</span></td>
+              <td>Ahmet Yılmaz</td>
+              <td><span class="tbl-status st-published">Yayında</span></td>
+              <td>4.821</td>
+              <td>14 Mar 2025</td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button onclick="viewItem()"><i class="fas fa-eye"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a href="#" class="tbl-link">CES 2025'ten Öne Çıkan Ürünler</a></td>
+              <td><span class="tbl-cat cat-teknoloji">Teknoloji</span></td>
+              <td>Zeynep Koç</td>
+              <td><span class="tbl-status st-published">Yayında</span></td>
+              <td>2.340</td>
+              <td>14 Mar 2025</td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button onclick="viewItem()"><i class="fas fa-eye"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a href="#" class="tbl-link">AgroExpo 2025'te Sürdürülebilir Tarım</a></td>
+              <td><span class="tbl-cat cat-tarim">Tarım</span></td>
+              <td>Mehmet Demir</td>
+              <td><span class="tbl-status st-draft">Taslak</span></td>
+              <td>1.872</td>
+              <td>13 Mar 2025</td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button onclick="viewItem()"><i class="fas fa-eye"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a href="#" class="tbl-link">İstanbul Jewelry Show 30.000 Ziyaretçi</a></td>
+              <td><span class="tbl-cat cat-mucevher">Mücevher</span></td>
+              <td>Fatma Arslan</td>
+              <td><span class="tbl-status st-published">Yayında</span></td>
+              <td>3.156</td>
+              <td>13 Mar 2025</td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button onclick="viewItem()"><i class="fas fa-eye"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a href="#" class="tbl-link">Turkeybuild 2025 İnşaat Sektörü Yenilikleri</a></td>
+              <td><span class="tbl-cat cat-insaat">İnşaat</span></td>
+              <td>Ali Kurt</td>
+              <td><span class="tbl-status st-review">İncelemede</span></td>
+              <td>2.009</td>
+              <td>12 Mar 2025</td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button onclick="viewItem()"><i class="fas fa-eye"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a href="#" class="tbl-link">ANUFOOD Turkey'de Organik Ürünlere İlgi</a></td>
+              <td><span class="tbl-cat cat-tarim">Tarım</span></td>
+              <td>Selin Yıldız</td>
+              <td><span class="tbl-status st-published">Yayında</span></td>
+              <td>1.543</td>
+              <td>12 Mar 2025</td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button onclick="viewItem()"><i class="fas fa-eye"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-pagination">
+        <span class="tbl-info">6 haberden 1-6 gösteriliyor</span>
+        <div class="tbl-pages">
+          <button disabled><i class="fas fa-chevron-left"></i></button>
+          <button class="active">1</button>
+          <button>2</button>
+          <button>3</button>
+          <button><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FUARLAR ============ -->
+    <div class="page" id="page-fuarlar">
+      <div class="page-toolbar">
+        <div class="pt-left">
+          <input type="text" class="pt-search" placeholder="Fuar ara..." id="fuarSearch" onkeyup="filterTable('fuarTable','fuarSearch')"/>
+          <select class="pt-sel">
+            <option>Tüm Aylar</option>
+            <option>Mart 2025</option><option>Nisan 2025</option><option>Mayıs 2025</option>
+          </select>
+        </div>
+        <div class="pt-right">
+          <button class="pt-btn" onclick="openModal('fuarModal')"><i class="fas fa-plus"></i> Yeni Fuar Ekle</button>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="fuarTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox"/></th>
+              <th>Fuar Adı</th>
+              <th>Tarih</th>
+              <th>Yer</th>
+              <th>Sektör</th>
+              <th>Ziyaretçi</th>
+              <th>Durum</th>
+              <th>İşlemler</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a class="tbl-link">İstanbul Moda Haftası & Tekstil Fuarı 2025</a></td>
+              <td>14-17 Mart</td><td>CNR Expo, İstanbul</td>
+              <td><span class="tbl-cat cat-tekstil">Tekstil</span></td>
+              <td>25.000</td>
+              <td><span class="tbl-status st-review">Yaklaşıyor</span></td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a class="tbl-link">Turkeybuild 2025</a></td>
+              <td>22-25 Mart</td><td>TÜYAP, İstanbul</td>
+              <td><span class="tbl-cat cat-insaat">İnşaat</span></td>
+              <td>40.000</td>
+              <td><span class="tbl-status st-review">Yaklaşıyor</span></td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a class="tbl-link">Hannover Messe 2025</a></td>
+              <td>18-22 Nisan</td><td>Hannover, Almanya</td>
+              <td><span class="tbl-cat cat-sanayi">Sanayi</span></td>
+              <td>260.000</td>
+              <td><span class="tbl-status st-published">Aktif</span></td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><a class="tbl-link">İstanbul Jewelry Show 2025</a></td>
+              <td>24-27 Nisan</td><td>CNR Expo, İstanbul</td>
+              <td><span class="tbl-cat cat-mucevher">Mücevher</span></td>
+              <td>30.000</td>
+              <td><span class="tbl-status st-published">Aktif</span></td>
+              <td class="tbl-acts"><button onclick="editItem(this)"><i class="fas fa-pen"></i></button><button class="btn-danger" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ KULLANICILAR ============ -->
+    <div class="page" id="page-kullanicilar">
+      <div class="page-toolbar">
+        <div class="pt-left">
+          <input type="text" class="pt-search" placeholder="Kullanıcı ara..." id="userSearch" onkeyup="filterTable('userTable','userSearch')"/>
+          <select class="pt-sel">
+            <option>Tüm Roller</option>
+            <option>Editör</option><option>Yazar</option><option>Üye</option>
+          </select>
+        </div>
+        <div class="pt-right">
+          <button class="pt-btn" onclick="openModal('userModal')"><i class="fas fa-user-plus"></i> Kullanıcı Ekle</button>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="userTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox"/></th>
+              <th>Ad Soyad</th>
+              <th>E-posta</th>
+              <th>Rol</th>
+              <th>Makale</th>
+              <th>Kayıt Tarihi</th>
+              <th>Durum</th>
+              <th>İşlemler</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div style="width:32px;height:32px;border-radius:50%;background:#f36c21;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px;">A</div> Admin User</div></td>
+              <td>admin@fuartv.com</td>
+              <td><span class="tbl-status st-published">Süper Admin</span></td>
+              <td>—</td><td>01 Oca 2024</td>
+              <td><span class="tbl-status st-published">Aktif</span></td>
+              <td class="tbl-acts"><button><i class="fas fa-pen"></i></button><button class="btn-danger"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div style="width:32px;height:32px;border-radius:50%;background:#0a2463;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px;">A</div> Ahmet Yılmaz</div></td>
+              <td>ahmet@fuartv.com</td>
+              <td><span class="tbl-status st-review">Editör</span></td>
+              <td>48</td><td>15 Şub 2024</td>
+              <td><span class="tbl-status st-published">Aktif</span></td>
+              <td class="tbl-acts"><button><i class="fas fa-pen"></i></button><button class="btn-danger"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div style="width:32px;height:32px;border-radius:50%;background:#27ae60;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px;">Z</div> Zeynep Koç</div></td>
+              <td>zeynep@fuartv.com</td>
+              <td><span class="tbl-status st-review">Yazar</span></td>
+              <td>32</td><td>20 Şub 2024</td>
+              <td><span class="tbl-status st-published">Aktif</span></td>
+              <td class="tbl-acts"><button><i class="fas fa-pen"></i></button><button class="btn-danger"><i class="fas fa-trash"></i></button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div style="width:32px;height:32px;border-radius:50%;background:#e63946;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px;">M</div> Mehmet Demir</div></td>
+              <td>mehmet@fuartv.com</td>
+              <td><span class="tbl-status st-review">Yazar</span></td>
+              <td>19</td><td>01 Mar 2024</td>
+              <td><span class="tbl-status st-draft">Pasif</span></td>
+              <td class="tbl-acts"><button><i class="fas fa-pen"></i></button><button class="btn-danger"><i class="fas fa-trash"></i></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ AYARLAR ============ -->
+    <div class="page" id="page-ayarlar">
+      <div class="settings-grid">
+        <div class="settings-card">
+          <div class="sc-header"><i class="fas fa-globe"></i> Site Genel Ayarları</div>
+          <div class="sc-body">
+            <div class="sf-group"><label>Site Adı</label><input type="text" value="Fuar TV"/></div>
+            <div class="sf-group"><label>Site Sloganı</label><input type="text" value="Fuar Dünyasının Nabzını Tutuyoruz"/></div>
+            <div class="sf-group"><label>İletişim E-posta</label><input type="email" value="info@fuartv.com.tr"/></div>
+            <div class="sf-group"><label>Telefon</label><input type="text" value="+90 212 555 0000"/></div>
+            <div class="sf-group"><label>Adres</label><textarea>Büyükdere Cad. No:123, Şişli, İstanbul</textarea></div>
+            <button class="sf-save" onclick="saveSettings()"><i class="fas fa-save"></i> Kaydet</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="sc-header"><i class="fas fa-share-alt"></i> Sosyal Medya</div>
+          <div class="sc-body">
+            <div class="sf-group"><label><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</label><input type="url" value="https://facebook.com/fuartv"/></div>
+            <div class="sf-group"><label><i class="fab fa-twitter" style="color:#1da1f2"></i> Twitter/X</label><input type="url" value="https://twitter.com/fuartv"/></div>
+            <div class="sf-group"><label><i class="fab fa-instagram" style="color:#e4405f"></i> Instagram</label><input type="url" value="https://instagram.com/fuartv"/></div>
+            <div class="sf-group"><label><i class="fab fa-youtube" style="color:#ff0000"></i> YouTube</label><input type="url" value="https://youtube.com/fuartv"/></div>
+            <div class="sf-group"><label><i class="fab fa-linkedin" style="color:#0a66c2"></i> LinkedIn</label><input type="url" value="https://linkedin.com/company/fuartv"/></div>
+            <button class="sf-save" onclick="saveSettings()"><i class="fas fa-save"></i> Kaydet</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="sc-header"><i class="fas fa-toggle-on"></i> İçerik Ayarları</div>
+          <div class="sc-body">
+            <div class="sf-toggle"><span>Yorumlar Aktif</span><label class="sw"><input type="checkbox" checked/><span class="sw-slider"></span></label></div>
+            <div class="sf-toggle"><span>Yorum Onayı Gerekli</span><label class="sw"><input type="checkbox" checked/><span class="sw-slider"></span></label></div>
+            <div class="sf-toggle"><span>Breaking News Ticker</span><label class="sw"><input type="checkbox" checked/><span class="sw-slider"></span></label></div>
+            <div class="sf-toggle"><span>Üye Girişi Aktif</span><label class="sw"><input type="checkbox" checked/><span class="sw-slider"></span></label></div>
+            <div class="sf-toggle"><span>Bakım Modu</span><label class="sw"><input type="checkbox"/><span class="sw-slider"></span></label></div>
+            <div class="sf-toggle"><span>Dark Mode Varsayılan</span><label class="sw"><input type="checkbox"/><span class="sw-slider"></span></label></div>
+            <div class="sf-group" style="margin-top:16px;"><label>Sayfa Başı Haber Sayısı</label><select><option>6</option><option>9</option><option>12</option></select></div>
+            <button class="sf-save" onclick="saveSettings()"><i class="fas fa-save"></i> Kaydet</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="sc-header"><i class="fas fa-shield-alt"></i> Güvenlik</div>
+          <div class="sc-body">
+            <div class="sf-group"><label>Mevcut Şifre</label><input type="password" placeholder="••••••••"/></div>
+            <div class="sf-group"><label>Yeni Şifre</label><input type="password" placeholder="••••••••"/></div>
+            <div class="sf-group"><label>Şifre Tekrar</label><input type="password" placeholder="••••••••"/></div>
+            <div class="sf-toggle"><span>2 Faktörlü Doğrulama</span><label class="sw"><input type="checkbox"/><span class="sw-slider"></span></label></div>
+            <div class="sf-toggle"><span>Oturum Bildirimleri</span><label class="sw"><input type="checkbox" checked/><span class="sw-slider"></span></label></div>
+            <button class="sf-save" onclick="saveSettings()"><i class="fas fa-key"></i> Şifreyi Güncelle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DİĞER SAYFALAR (placeholder) ============ -->
+    <div class="page" id="page-videolar">
+      <div class="empty-page"><i class="fas fa-video"></i><h3>Videolar</h3><p>Video yönetim paneli</p><button class="pt-btn" style="margin-top:16px;" onclick="openModal('haberModal')"><i class="fas fa-plus"></i> Video Ekle</button></div>
+    </div>
+    <div class="page" id="page-firmalar">
+      <div class="empty-page"><i class="fas fa-building"></i><h3>Firma Rehberi</h3><p>Firma yönetim paneli</p><button class="pt-btn" style="margin-top:16px;"><i class="fas fa-plus"></i> Firma Ekle</button></div>
+    </div>
+    <div class="page" id="page-yorumlar">
+      <div class="empty-page"><i class="fas fa-comments"></i><h3>Yorum Yönetimi</h3><p>Onay bekleyen 5 yorum var</p></div>
+    </div>
+    <div class="page" id="page-medya">
+      <div class="empty-page"><i class="fas fa-images"></i><h3>Medya Kütüphanesi</h3><p>Görsel ve video yönetimi</p></div>
+    </div>
+    <div class="page" id="page-reklamlar">
+      <div class="empty-page"><i class="fas fa-ad"></i><h3>Reklam Yönetimi</h3><p>Banner ve reklam alanları</p></div>
+    </div>
+    <div class="page" id="page-analitik">
+      <div class="empty-page"><i class="fas fa-chart-line"></i><h3>Analitik</h3><p>Ziyaretçi istatistikleri</p></div>
+    </div>
+
+  </div><!-- /admin-content -->
+</div><!-- /admin-main -->
+
+<!-- HABER MODALİ -->
+<div class="modal-overlay" id="haberModal">
+  <div class="modal-box modal-lg">
+    <div class="modal-header">
+      <h3><i class="fas fa-newspaper"></i> Yeni Haber Ekle</h3>
+      <button class="modal-close" onclick="closeModal('haberModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="mf-row">
+        <div class="mf-group mf-full"><label>Haber Başlığı *</label><input type="text" placeholder="Haber başlığını girin..."/></div>
+      </div>
+      <div class="mf-row">
+        <div class="mf-group mf-half">
+          <label>Kategori</label>
+          <select><option>Sanayi</option><option>Teknoloji</option><option>Tarım</option><option>İnşaat</option><option>Mücevher</option></select>
+        </div>
+        <div class="mf-group mf-half">
+          <label>Yazar</label>
+          <select><option>Ahmet Yılmaz</option><option>Zeynep Koç</option><option>Mehmet Demir</option></select>
+        </div>
+      </div>
+      <div class="mf-group mf-full"><label>Özet</label><textarea rows="2" placeholder="Kısa açıklama..."></textarea></div>
+      <div class="mf-group mf-full"><label>İçerik</label><textarea rows="6" placeholder="Haber içeriğini yazın..."></textarea></div>
+      <div class="mf-row">
+        <div class="mf-group mf-half"><label>Durum</label><select><option>Taslak</option><option>Yayında</option><option>İncelemede</option></select></div>
+        <div class="mf-group mf-half"><label>Etiketler</label><input type="text" placeholder="etiket1, etiket2..."/></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="mf-cancel" onclick="closeModal('haberModal')">İptal</button>
+      <button class="mf-save" onclick="saveItem('haberModal','Haber')"><i class="fas fa-save"></i> Kaydet</button>
+      <button class="mf-publish" onclick="publishItem('haberModal')"><i class="fas fa-paper-plane"></i> Yayınla</button>
+    </div>
+  </div>
+</div>
+
+<!-- FUAR MODALİ -->
+<div class="modal-overlay" id="fuarModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="fas fa-calendar-plus"></i> Yeni Fuar Ekle</h3>
+      <button class="modal-close" onclick="closeModal('fuarModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="mf-group mf-full"><label>Fuar Adı *</label><input type="text" placeholder="Fuar adını girin..."/></div>
+      <div class="mf-row">
+        <div class="mf-group mf-half"><label>Başlangıç Tarihi</label><input type="date"/></div>
+        <div class="mf-group mf-half"><label>Bitiş Tarihi</label><input type="date"/></div>
+      </div>
+      <div class="mf-row">
+        <div class="mf-group mf-half"><label>Mekan</label><input type="text" placeholder="Fuar alanı..."/></div>
+        <div class="mf-group mf-half"><label>Şehir/Ülke</label><input type="text" placeholder="İstanbul, Türkiye"/></div>
+      </div>
+      <div class="mf-row">
+        <div class="mf-group mf-half"><label>Sektör</label><select><option>Sanayi</option><option>Teknoloji</option><option>Tarım</option><option>İnşaat</option></select></div>
+        <div class="mf-group mf-half"><label>Beklenen Ziyaretçi</label><input type="number" placeholder="25000"/></div>
+      </div>
+      <div class="mf-group mf-full"><label>Açıklama</label><textarea rows="3" placeholder="Fuar hakkında bilgi..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="mf-cancel" onclick="closeModal('fuarModal')">İptal</button>
+      <button class="mf-save" onclick="saveItem('fuarModal','Fuar')"><i class="fas fa-save"></i> Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- KULLANICI MODALİ -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="fas fa-user-plus"></i> Kullanıcı Ekle</h3>
+      <button class="modal-close" onclick="closeModal('userModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="mf-row">
+        <div class="mf-group mf-half"><label>Ad</label><input type="text" placeholder="Ad"/></div>
+        <div class="mf-group mf-half"><label>Soyad</label><input type="text" placeholder="Soyad"/></div>
+      </div>
+      <div class="mf-group mf-full"><label>E-posta *</label><input type="email" placeholder="ornek@fuartv.com"/></div>
+      <div class="mf-row">
+        <div class="mf-group mf-half"><label>Şifre</label><input type="password" placeholder="••••••••"/></div>
+        <div class="mf-group mf-half"><label>Rol</label><select><option>Yazar</option><option>Editör</option><option>Admin</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="mf-cancel" onclick="closeModal('userModal')">İptal</button>
+      <button class="mf-save" onclick="saveItem('userModal','Kullanıcı')"><i class="fas fa-save"></i> Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="admin-toast" id="adminToast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
